@@ -2094,6 +2094,24 @@
       "arrivals": 0,
       "total": 0,
       "regions": {}
+    },
+    {
+      "date": "2026-11-30",
+      "departures": 1,
+      "arrivals": 0,
+      "total": 1,
+      "regions": {
+        "Middle East": 1
+      }
+    },
+    {
+      "date": "2026-12-01",
+      "departures": 2,
+      "arrivals": 0,
+      "total": 2,
+      "regions": {
+        "Middle East": 2
+      }
     }
   ],
   "baselineDailyAvg": {
@@ -2102,5 +2120,5 @@
     "arrivals": 0,
     "regions": {}
   },
-  "lastUpdated": "2026-11-30T20:41:16.940Z"
+  "lastUpdated": "2026-12-02T05:15:40.538Z"
 }

@@ -4284,6 +4284,38 @@
       "arrivals": 0,
       "total": 0,
       "regions": {}
+    },
+    {
+      "date": "2026-11-30",
+      "departures": 491,
+      "arrivals": 488,
+      "total": 979,
+      "regions": {
+        "South Asia": 149,
+        "Europe": 219,
+        "Asia-Pacific": 69,
+        "Americas": 36,
+        "Unknown": 340,
+        "Middle East": 131,
+        "Africa": 24,
+        "Other": 11
+      }
+    },
+    {
+      "date": "2026-12-01",
+      "departures": 377,
+      "arrivals": 489,
+      "total": 866,
+      "regions": {
+        "Unknown": 297,
+        "Middle East": 127,
+        "South Asia": 114,
+        "Other": 14,
+        "Europe": 200,
+        "Asia-Pacific": 56,
+        "Africa": 21,
+        "Americas": 37
+      }
     }
   ],
   "baselineDailyAvg": {
@@ -4301,5 +4333,5 @@
       "Other": 2
     }
   },
-  "lastUpdated": "2026-11-30T20:41:15.236Z"
+  "lastUpdated": "2026-12-02T05:15:37.425Z"
 }
