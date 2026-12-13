@@ -1,50 +1,6 @@
 {
   "entries": [
     {
-      "date": "2026-08-08",
-      "checkedAt": "2026-08-09T06:42:54.184Z",
-      "alerts": [
-        {
-          "iata": "DXB",
-          "date": "2026-08-08",
-          "official": 1043,
-          "aerodatabox": 1562,
-          "diff": 519,
-          "pctDiff": 33,
-          "alert": true,
-          "details": {
-            "official": {
-              "dep": 521,
-              "arr": 522
-            },
-            "aerodatabox": {
-              "dep": 769,
-              "arr": 793
-            }
-          }
-        },
-        {
-          "iata": "DOH",
-          "date": "2026-08-08",
-          "official": 640,
-          "aerodatabox": 1036,
-          "diff": 396,
-          "pctDiff": 38,
-          "alert": true,
-          "details": {
-            "official": {
-              "dep": 312,
-              "arr": 328
-            },
-            "aerodatabox": {
-              "dep": 491,
-              "arr": 545
-            }
-          }
-        }
-      ]
-    },
-    {
       "date": "2026-08-09",
       "checkedAt": "2026-08-10T07:17:32.704Z",
       "alerts": [
@@ -3955,6 +3911,50 @@
             "aerodatabox": {
               "dep": 585,
               "arr": 556
+            }
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "checkedAt": "2026-12-13T20:44:18.608Z",
+      "alerts": [
+        {
+          "iata": "DXB",
+          "date": "2026-12-12",
+          "official": 1109,
+          "aerodatabox": 1687,
+          "diff": 578,
+          "pctDiff": 34,
+          "alert": true,
+          "details": {
+            "official": {
+              "dep": 553,
+              "arr": 556
+            },
+            "aerodatabox": {
+              "dep": 861,
+              "arr": 826
+            }
+          }
+        },
+        {
+          "iata": "DOH",
+          "date": "2026-12-12",
+          "official": 634,
+          "aerodatabox": 1087,
+          "diff": 453,
+          "pctDiff": 42,
+          "alert": true,
+          "details": {
+            "official": {
+              "dep": 312,
+              "arr": 322
+            },
+            "aerodatabox": {
+              "dep": 552,
+              "arr": 535
             }
           }
         }
