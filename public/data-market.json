@@ -1,29 +1,29 @@
 {
-  "updated": "2026-12-16T22:18:17Z",
+  "updated": "2026-12-17T02:43:16Z",
   "quotes": {
     "BZ=F": {
       "symbol": "BZ=F",
       "name": "Brent Crude (EU)",
-      "price": 84.89,
-      "change": 3.11,
-      "changePercent": 3.8,
-      "previousClose": 81.78
+      "price": 85.82,
+      "change": 1.22,
+      "changePercent": 1.44,
+      "previousClose": 84.6
     },
     "CL=F": {
       "symbol": "CL=F",
       "name": "WTI Crude (US)",
-      "price": 78.72,
-      "change": 2.64,
-      "changePercent": 3.47,
-      "previousClose": 76.08
+      "price": 79.51,
+      "change": 1.17,
+      "changePercent": 1.49,
+      "previousClose": 78.34
     },
     "NG=F": {
       "symbol": "NG=F",
       "name": "Natural Gas",
-      "price": 3.92,
-      "change": 0.07,
-      "changePercent": 1.82,
-      "previousClose": 3.85
+      "price": 3.95,
+      "change": 0.06,
+      "changePercent": 1.54,
+      "previousClose": 3.9
     },
     "2222.SR": {
       "symbol": "2222.SR",
@@ -68,10 +68,10 @@
     "DUBAI": {
       "symbol": "DUBAI",
       "name": "Dubai Crude",
-      "price": 81.09,
-      "change": -0.48,
-      "changePercent": -0.59,
-      "previousClose": 81.57,
+      "price": 82.55,
+      "change": 1.46,
+      "changePercent": 1.8,
+      "previousClose": 81.09,
       "note": "Dubai crude \u2014 Yahoo Finance (DCB=F)",
       "source": "Yahoo Finance (DCB=F)"
     },
@@ -28075,6 +28075,26 @@
       {
         "date": "2026-12-16T21:59",
         "close": 84.89
+      },
+      {
+        "date": "2026-12-16T23:00",
+        "close": 84.85
+      },
+      {
+        "date": "2026-12-17T00:00",
+        "close": 84.83
+      },
+      {
+        "date": "2026-12-17T01:00",
+        "close": 85.4
+      },
+      {
+        "date": "2026-12-17T02:00",
+        "close": 85.82
+      },
+      {
+        "date": "2026-12-17T02:32",
+        "close": 85.82
       }
     ],
     "CL=F": [
@@ -56160,11 +56180,31 @@
       },
       {
         "date": "2026-12-16T21:00",
-        "close": 78.74
+        "close": 78.72
       },
       {
         "date": "2026-12-16T21:59",
         "close": 78.72
+      },
+      {
+        "date": "2026-12-16T23:00",
+        "close": 78.81
+      },
+      {
+        "date": "2026-12-17T00:00",
+        "close": 78.77
+      },
+      {
+        "date": "2026-12-17T01:00",
+        "close": 79.19
+      },
+      {
+        "date": "2026-12-17T02:00",
+        "close": 79.51
+      },
+      {
+        "date": "2026-12-17T02:32",
+        "close": 79.51
       }
     ],
     "NG=F": [
@@ -57066,7 +57106,11 @@
       },
       {
         "date": "2026-12-16",
-        "close": 3.92
+        "close": 3.9
+      },
+      {
+        "date": "2026-12-17",
+        "close": 3.95
       }
     ],
     "2222.SR": [
@@ -62023,6 +62067,10 @@
       {
         "date": "2026-12-15",
         "close": 81.09
+      },
+      {
+        "date": "2026-12-16",
+        "close": 82.55
       }
     ],
     "OMAN": [
@@ -62789,8 +62837,8 @@
     ]
   },
   "gulf": {
-    "ships": 1,
+    "ships": 2,
     "tankers": 0,
-    "sampled_at": "2026-12-16T22:18:04Z"
+    "sampled_at": "2026-12-17T02:43:03Z"
   }
 }
