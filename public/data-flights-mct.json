@@ -5,10 +5,10 @@
   "statusNote": "Operational with reduced traffic",
   "lastVerified": "2026-03-15",
   "source": "muscatairport.co.om",
-  "todayArrivals": 190,
+  "todayArrivals": 185,
   "todayDepartures": 177,
-  "todayTotal": 367,
-  "todayFetched": "2026-12-26T14:36:46.333Z",
+  "todayTotal": 362,
+  "todayFetched": "2026-12-27T14:59:42.452Z",
   "daily": [
     {
       "date": "2026-02-15",
@@ -4770,6 +4770,21 @@
         "Asia-Pacific": 6
       },
       "source": "muscatairport.co.om"
+    },
+    {
+      "date": "2026-12-27",
+      "departures": 177,
+      "arrivals": 185,
+      "total": 362,
+      "regions": {
+        "Middle East": 77,
+        "Europe": 18,
+        "Africa": 10,
+        "Unknown": 62,
+        "South Asia": 52,
+        "Asia-Pacific": 8
+      },
+      "source": "muscatairport.co.om"
     }
   ],
   "baselineDailyAvg": {
@@ -4785,6 +4800,6 @@
       "Africa": 9
     }
   },
-  "lastUpdated": "2026-12-26T14:36:28.546Z",
+  "lastUpdated": "2026-12-27T14:59:23.888Z",
   "preConflictAvg": 211
 }
