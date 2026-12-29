@@ -50,3 +50,9 @@
 - **Simplicity First**: Make every change as simple as possible. Impact minimal code.
 - **No Laziness**: Find root causes. No temporary fixes. Senior developer standards.
 - **Minimat Impact**: Changes should only touch what's necessary. Avoid introducing bugs.
+
+## Secrets
+
+- The keys come from the GitHub Actions secrets `EODHD_API_KEY`, `FRED_API_KEY` and `RAPIDAPI_KEY`.
+- For local runs, copy `.env.example` to `.env` and run `node --env-file=.env scripts/fetch-bonds.js`. Nothing in the repo loads `.env` automatically.
+- The keys were public from these dates: FRED 2026-03-23, EODHD 2026-03-25, RapidAPI 2026-04-02. They stay in the public git history, so removing them from the code does not protect them. They must be regenerated at [eodhd.com](http://eodhd.com), [fred.stlouisfed.org](http://fred.stlouisfed.org) and [rapidapi.com](http://rapidapi.com) and stored as the three GitHub secrets.

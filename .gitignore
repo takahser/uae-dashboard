@@ -4,3 +4,8 @@ dist/
 *.local
 dist/
 .github/scripts/parse-attack-data.log
+
+# Secrets — never commit
+.env
+.env.*
+!.env.example

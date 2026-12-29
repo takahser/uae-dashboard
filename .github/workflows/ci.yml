@@ -35,6 +35,12 @@ jobs:
       - name: Test — DXB historical codeshare refix
         run: node --test tests/refix-dxb-historical.test.mjs
 
+      - name: Test — no API key literals
+        run: node --test tests/no-api-key-literals.test.mjs
+
+      - name: Test — fetch-bonds env handling
+        run: node --test tests/fetch-bonds-env.test.mjs
+
   python-lint:
     runs-on: ubuntu-latest
     steps:
