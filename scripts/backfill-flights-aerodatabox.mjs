@@ -12,7 +12,11 @@ import { fileURLToPath } from "url";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = join(__dirname, "..", "public");
 
-const RAPIDAPI_KEY = "2bdc3b4403msh8432443db39f320p15abd2jsn252b0a720b81";
+const RAPIDAPI_KEY = process.env.RAPIDAPI_KEY;
+if (!RAPIDAPI_KEY) {
+  console.error("RAPIDAPI_KEY environment variable is required");
+  process.exit(1);
+}
 
 const AIRPORTS = [
   { icao: "OMDB", iata: "dxb", name: "Dubai International (DXB)" },

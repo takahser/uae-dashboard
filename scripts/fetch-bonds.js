@@ -5,7 +5,11 @@ import { dirname, join } from 'path';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
-const FRED_API_KEY = process.env.FRED_API_KEY || '81003afee8cb0d4cb74e738d46cbdfed';
+const FRED_API_KEY = process.env.FRED_API_KEY;
+if (!FRED_API_KEY) {
+  console.error('FRED_API_KEY is not set');
+  process.exit(1);
+}
 
 // US 10Y — FRED (daily)
 async function fetchFredUS() {
@@ -202,20 +206,25 @@ async function main() {
   const series = [us, germany, uk, japan];
 
   // EODHD top-up: fill any dates newer than primary sources (uses 4 req/day)
-  const eohdKey = process.env.EODHD_API_KEY || '69c3cc97b596f8.98129440';
-  const added = await eohdTopUp(series, eohdKey);
-  if (added === 0) console.log('EODHD top-up: no new dates to fill');
+  const eohdKey = process.env.EODHD_API_KEY;
+  if (eohdKey) {
+    const added = await eohdTopUp(series, eohdKey);
+    if (added === 0) console.log('EODHD top-up: no new dates to fill');
+  } else {
+    console.log('EODHD top-up skipped: EODHD_API_KEY is not set');
+  }
 
   const out = {
     updated: new Date().toISOString().slice(0, 10),
     warStart: '2026-02-28',
     series,
   };
+  const outputFile = process.env.BONDS_OUTPUT_FILE || join(__dirname, '..', 'public', 'data-bonds.json');
   fs.writeFileSync(
-    join(__dirname, '..', 'public', 'data-bonds.json'),
+    outputFile,
     JSON.stringify(out, null, 2) + '\n'
   );
-  console.log(`Wrote data-bonds.json — ${series.map(s => `${s.id}: ${s.data.length} obs, last: ${s.data[s.data.length-1]?.date}`).join(' | ')}`);
+  console.log(`Wrote ${outputFile} — ${series.map(s => `${s.id}: ${s.data.length} obs, last: ${s.data[s.data.length-1]?.date}`).join(' | ')}`);
 }
 
 main().catch(e => { console.error(e); process.exit(1); });
