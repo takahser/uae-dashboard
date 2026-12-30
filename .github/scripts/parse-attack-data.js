@@ -216,10 +216,14 @@ function isValidEntryDate(dateStr) {
   return dateStr <= new Date().toISOString().slice(0, 10); // string compare: YYYY-MM-DD
 }
 
+// The total a row would carry after a merge: the sum of its own weapon
+// counts, falling back to the model-stated total only when no counts exist.
+// mergeEntries must compare exactly this value — comparing the model's
+// `total` instead would revise rows down and re-revise them on every run.
 function effectiveTotal(row) {
-  const stored = typeof row.total === "number" ? row.total : 0;
-  const calc = calculateTotal(row) || 0;
-  return Math.max(stored, calc);
+  const calc = calculateTotal(row);
+  if (calc !== undefined) return calc;
+  return typeof row.total === "number" ? row.total : 0;
 }
 
 // Rows this parser could have written (x.com source, no numeric *Detected).

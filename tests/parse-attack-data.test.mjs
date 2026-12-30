@@ -357,6 +357,60 @@ test('processing the same tweets twice changes nothing except lastUpdated', asyn
   assert.deepStrictEqual(stripLastUpdated(), afterFirst, 'second run must not change any numbers');
 });
 
+test('entry whose total exceeds its own counts does not revise a larger published row', async () => {
+  const run = makeRun();
+  freshCaches(run);
+  writeCache(run, 'uae', { tweets: [tweet(1, 'uae tweet')] });
+  const before = {
+    daily: [{ date: TODAY, label: 'today', reportingType: 'engaged', dronesEngaged: 7, total: 7, source: 'https://x.com/a/status/0' }],
+    cumulative: { dronesEngaged: 7, drones: 7 },
+    lastUpdated: new Date().toISOString(),
+  };
+  writeFileSync(dataPath(run, 'uae'), JSON.stringify(before));
+
+  // The model sums engaged + intercepted into total; calculateTotal counts
+  // only the reporting type, so the comparison must not trust entry.total
+  const entries = [
+    { date: TODAY, reportingType: 'engaged', dronesEngaged: 5, dronesIntercepted: 4, total: 9, source: 'https://x.com/a/status/1' },
+  ];
+  const r = await runParser(baseEnv(run, { GROQ_STUB_ENTRIES: JSON.stringify(entries) }));
+
+  assert.strictEqual(r.code, 0, `stderr was: ${r.stderr}`);
+  const after = readJson(dataPath(run, 'uae'));
+  const row = after.daily.find(e => e.date === TODAY);
+  assert.strictEqual(row.total, 7, 'published row must keep its total');
+  assert.strictEqual(row.dronesEngaged, 7, 'published count must not be lowered');
+  assert.ok(!('dronesIntercepted' in row), 'published row gains no fields from the entry');
+  assert.ok(!('revised' in row), 'row must not be marked revised');
+  assert.deepStrictEqual(after.cumulative, before.cumulative, 'cumulative must not change when no row changed');
+});
+
+test('entry whose total exceeds its own counts is idempotent across runs', async () => {
+  const run = makeRun();
+  freshCaches(run);
+  writeCache(run, 'uae', { tweets: [tweet(1, 'uae tweet')] });
+
+  const entries = [
+    { date: TODAY, reportingType: 'engaged', dronesEngaged: 5, dronesIntercepted: 4, total: 9, source: 'https://x.com/a/status/1' },
+  ];
+  const env = baseEnv(run, { GROQ_STUB_ENTRIES: JSON.stringify(entries) });
+
+  let r = await runParser(env);
+  assert.strictEqual(r.code, 0, `stderr was: ${r.stderr}`);
+  const stripLastUpdated = () => {
+    const d = readJson(dataPath(run, 'uae'));
+    delete d.lastUpdated;
+    return d;
+  };
+  const afterFirst = stripLastUpdated();
+  assert.strictEqual(afterFirst.daily[0].total, 5, 'stored total comes from the counts, not entry.total');
+
+  r = await runParser(env);
+  assert.strictEqual(r.code, 0, `stderr was: ${r.stderr}`);
+  assert.deepStrictEqual(stripLastUpdated(), afterFirst, 'second run must not change any numbers');
+  assert.ok(!('revised' in readJson(dataPath(run, 'uae')).daily[0]), 're-read tweet must not mark the row revised');
+});
+
 test('data files land in ATTACK_DATA_DIR and the log in PARSE_LOG', async () => {
   const run = makeRun();
   freshCaches(run);
