@@ -232,7 +232,14 @@ function effectiveTotal(row) {
 // Rows this parser could have written (x.com source, no numeric *Detected).
 // Hand-checked rows fail this check and must never be revised.
 function isParserWrittenRow(row) {
-  if (typeof row.source !== "string" || !row.source.includes("x.com")) return false;
+  if (typeof row.source !== "string") return false;
+  let host;
+  try {
+    host = new URL(row.source).hostname;
+  } catch {
+    return false; // unparseable source — treat as hand-checked
+  }
+  if (host !== "x.com" && !host.endsWith(".x.com")) return false;
   return !["ballisticDetected", "cruiseDetected", "dronesDetected"].some(
     f => typeof row[f] === "number"
   );

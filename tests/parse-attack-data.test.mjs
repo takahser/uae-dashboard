@@ -438,6 +438,30 @@ test('a revision keeps killed/injured and other non-weapon fields', async () => 
   assert.strictEqual(after.cumulative.dronesIntercepted, 9, 'cumulative follows the weapon revision');
 });
 
+test('a hand-checked row sourced from a lookalike host (vox.com) is never revised', async () => {
+  const run = makeRun();
+  freshCaches(run);
+  writeCache(run, 'uae', { tweets: [tweet(1, 'uae tweet')] });
+  const before = {
+    daily: [{ date: TODAY, label: 'today', reportingType: 'intercepted', dronesIntercepted: 2, total: 2, source: 'https://vox.com/article/1' }],
+    cumulative: { dronesIntercepted: 2 },
+    lastUpdated: new Date().toISOString(),
+  };
+  writeFileSync(dataPath(run, 'uae'), JSON.stringify(before));
+
+  // 'vox.com' contains the substring 'x.com' — the old source.includes check
+  // treated this row as parser-written and would have revised it
+  const entries = [
+    { date: TODAY, reportingType: 'intercepted', dronesIntercepted: 9, total: 9, source: 'https://x.com/a/status/1' },
+  ];
+  const r = await runParser(baseEnv(run, { GROQ_STUB_ENTRIES: JSON.stringify(entries) }));
+
+  assert.strictEqual(r.code, 0, `stderr was: ${r.stderr}`);
+  const after = readJson(dataPath(run, 'uae'));
+  assert.deepStrictEqual(after.daily[0], before.daily[0], 'lookalike-host row must not change');
+  assert.deepStrictEqual(after.cumulative, before.cumulative, 'cumulative must not change');
+});
+
 test('data files land in ATTACK_DATA_DIR and the log in PARSE_LOG', async () => {
   const run = makeRun();
   freshCaches(run);
