@@ -30,14 +30,19 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # Tweet cache is pre-populated locally via sync-kb-to-tweet-cache.mjs
-      # (runs on Mac Mini via cron, committed to repo).
+      # Tweet cache is written locally by .github/scripts/sync-kb-to-tweet-cache.mjs
+      # (reads the xpost-automation KB database on the Mac Mini, committed and
+      # pushed by hand — nothing schedules the sync yet, see README.md).
+      # The parse step below fails on purpose when the cache is over 3 days old.
       # Playwright scrape removed — X.com blocks headless browsers on GH Actions.
 
       - name: Parse attack data from tweets
+        id: parse
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_MODEL: ${{ vars.GROQ_MODEL || 'openai/gpt-oss-120b' }}
         run: node .github/scripts/parse-attack-data.js
+        timeout-minutes: 30
         continue-on-error: true
 
       - name: Correct yesterday's flight data
@@ -79,6 +84,11 @@ jobs:
           python scripts/write-health.py flight_dxb --method flightradar24 --source-url "https://www.flightradar24.com/" || true
           python scripts/write-health.py flight_auh --method flightradar24 --source-url "https://www.flightradar24.com/" || true
           python scripts/write-health.py flight_others --method flightradar24 --source-url "https://www.flightradar24.com/" || true
+
+      - name: Write attack health timestamps
+        # A failed parse must not stamp the attack feeds as healthy
+        if: steps.parse.outcome == 'success'
+        run: |
           UAE_TOTAL=$(python3 -c "import json; d=json.load(open('public/data-uae.json')); c=d.get('cumulative',{}); print(c.get('ballisticDetected',0)+c.get('cruiseDetected',0)+c.get('dronesDetected',0))" 2>/dev/null || echo "")
           BHR_TOTAL=$(python3 -c "import json; d=json.load(open('public/data-bahrain.json')); c=d.get('cumulative',{}); print(c.get('total',c.get('ballisticDetected',0)+c.get('dronesDetected',0)))" 2>/dev/null || echo "")
           KWT_TOTAL=$(python3 -c "import json; d=json.load(open('public/data-kuwait.json')); c=d.get('cumulative',{}); print(c.get('total',c.get('ballisticDetected',0)+c.get('dronesDetected',0)))" 2>/dev/null || echo "")
@@ -112,3 +122,11 @@ jobs:
             -H "Content-Type: application/json" \
             -d '{"ref": "main"}' \
             "https://api.github.com/repos/${{ github.repository }}/actions/workflows/deploy-pages.yml/dispatches"
+
+      - name: Fail workflow when attack parsing failed
+        if: steps.parse.outcome == 'failure'
+        run: |
+          echo "Attack data parsing failed (see the 'Parse attack data from tweets' step above)."
+          echo "The tweet cache is missing or over 3 days old. Run .github/scripts/sync-kb-to-tweet-cache.mjs"
+          echo "on the Mac Mini (KB_DB), then commit and push the updated cache files."
+          exit 1
