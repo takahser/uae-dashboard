@@ -41,6 +41,15 @@ jobs:
       - name: Test — fetch-bonds env handling
         run: node --test tests/fetch-bonds-env.test.mjs
 
+      - name: Test — hormuz status helpers
+        run: node --test tests/hormuz-status.test.mjs
+
+      - name: Test — gulf ship counter (stubbed stream)
+        run: node --test tests/count-gulf-ships.test.mjs
+
+      - name: Test — hormuz.json repair + append
+        run: node --test tests/append-hormuz.test.mjs
+
   python-lint:
     runs-on: ubuntu-latest
     steps:
