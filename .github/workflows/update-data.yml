@@ -127,6 +127,8 @@ jobs:
         if: steps.parse.outcome == 'failure'
         run: |
           echo "Attack data parsing failed (see the 'Parse attack data from tweets' step above)."
-          echo "The tweet cache is missing or over 3 days old. Run .github/scripts/sync-kb-to-tweet-cache.mjs"
+          echo "Cause: either the tweet cache is missing or over 3 days old, or the Groq API"
+          echo "returned an error (e.g. HTTP 404 model not found, 429 quota exhausted)."
+          echo "For a stale/missing cache: run .github/scripts/sync-kb-to-tweet-cache.mjs"
           echo "on the Mac Mini (KB_DB), then commit and push the updated cache files."
           exit 1
