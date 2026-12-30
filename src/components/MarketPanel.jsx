@@ -45,6 +45,20 @@ function InfoTip({ text }) {
   );
 }
 
+function StaleBadge() {
+  return (
+    <span
+      title="Latest fetch failed. Showing the last known price."
+      style={{
+        fontSize: '0.55rem', fontWeight: 700, color: ACCENT,
+        border: `1px solid ${ACCENT}`, borderRadius: 3,
+        padding: '0 4px', marginLeft: 5, letterSpacing: '0.04em',
+        lineHeight: '1.4', whiteSpace: 'nowrap', flexShrink: 0,
+      }}
+    >STALE</span>
+  );
+}
+
 const OIL_INFOS = {
   'BZ=F':  'Brent Crude is the global benchmark for oil prices, set in the North Sea. Used to price ~70% of world oil. Reflects European and African supply/demand.',
   'CL=F':  'WTI (West Texas Intermediate) is the US benchmark crude. Traded on NYMEX. Typically priced below Brent due to landlocked delivery point.',
@@ -87,6 +101,8 @@ export default function MarketPanel({ data, error, lastUpdated, loading, refetch
   const wti = data?.['CL=F']?.price ?? 0;
   const spread = brent - wti;
   const isStale = lastUpdated && (Date.now() - lastUpdated.getTime() > 300_000);
+  const spreadStale = Boolean(data?.['BZ=F']?.stale || data?.['CL=F']?.stale);
+  const gulfPremiumStale = Boolean(data?.['OMAN']?.stale || data?.['CL=F']?.stale);
 
   return (
     <div style={{
@@ -154,7 +170,7 @@ export default function MarketPanel({ data, error, lastUpdated, loading, refetch
                   background: 'rgba(255,255,255,0.04)', border: `1px solid ${GLASS_BORDER}`,
                   borderRadius: 8, padding: '12px 14px', flex: '1 1 140px', minWidth: 140
                 }}>
-                  <div style={{ fontSize: '0.7rem', color: SUBTEXT, marginBottom: 4, display: 'flex', alignItems: 'center' }}>{s.label}{OIL_INFOS[s.key] && <InfoTip text={OIL_INFOS[s.key]} />}</div>
+                  <div style={{ fontSize: '0.7rem', color: SUBTEXT, marginBottom: 4, display: 'flex', alignItems: 'center', flexWrap: 'wrap' }}>{s.label}{q.stale && <StaleBadge />}{OIL_INFOS[s.key] && <InfoTip text={OIL_INFOS[s.key]} />}</div>
                   <div style={{ fontSize: '1.3rem', fontWeight: 700, color: TEXT }}>
                     ${q.price?.toFixed(2)}
                   </div>
@@ -177,7 +193,7 @@ export default function MarketPanel({ data, error, lastUpdated, loading, refetch
                 border: `1px solid ${spread > 20 ? '#EF4444' : spread > 10 ? '#E67E22' : GLASS_BORDER}`,
                 borderRadius: 8, padding: '12px 14px', flex: '1 1 140px', minWidth: 140
               }}>
-                <div style={{ fontSize: '0.7rem', color: SUBTEXT, marginBottom: 4, display: 'flex', alignItems: 'center' }}>Brent-WTI Spread<InfoTip text={'The price gap between Brent (global) and WTI (US) crude.\n\nPre-war: ~$3–5. An elevated spread signals global supply disruption. Brent rises faster when Middle East supply is at risk.'} /></div>
+                <div style={{ fontSize: '0.7rem', color: SUBTEXT, marginBottom: 4, display: 'flex', alignItems: 'center', flexWrap: 'wrap' }}>Brent-WTI Spread{spreadStale && <StaleBadge />}<InfoTip text={'The price gap between Brent (global) and WTI (US) crude.\n\nPre-war: ~$3–5. An elevated spread signals global supply disruption. Brent rises faster when Middle East supply is at risk.'} /></div>
                 <div style={{
                   fontSize: '1.3rem', fontWeight: 700,
                   color: spread > 20 ? '#EF4444' : spread > 10 ? '#E67E22' : spread > 5 ? '#F1C40F' : '#27AE60'
@@ -204,7 +220,7 @@ export default function MarketPanel({ data, error, lastUpdated, loading, refetch
                   background: gpBg, border: `1px solid ${gpBorder}`,
                   borderRadius: 8, padding: '12px 14px', flex: '1 1 140px', minWidth: 140
                 }}>
-                  <div style={{ fontSize: '0.7rem', color: SUBTEXT, marginBottom: 4, display: 'flex', alignItems: 'center' }}>Gulf-WTI Premium<InfoTip text={'Physical Gulf crude (Oman) vs US paper futures (WTI).\n\nThis spread is the "Hormuz premium" — what Asian buyers actually pay above the futures price when the strait is closed. Pre-war: ~$3. Current: record high.'} /></div>
+                  <div style={{ fontSize: '0.7rem', color: SUBTEXT, marginBottom: 4, display: 'flex', alignItems: 'center', flexWrap: 'wrap' }}>Gulf-WTI Premium{gulfPremiumStale && <StaleBadge />}<InfoTip text={'Physical Gulf crude (Oman) vs US paper futures (WTI).\n\nThis spread is the "Hormuz premium" — what Asian buyers actually pay above the futures price when the strait is closed. Pre-war: ~$3. Current: record high.'} /></div>
                   <div style={{ fontSize: '1.3rem', fontWeight: 700, color: gpColor }}>
                     +${gulfPremium.toFixed(2)}
                   </div>
@@ -242,7 +258,7 @@ export default function MarketPanel({ data, error, lastUpdated, loading, refetch
                   borderRadius: 8, padding: '10px 12px'
                 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
-                    <span style={{ fontSize: '0.8rem', fontWeight: 700, color: TEXT }}>{s.key}</span>
+                    <span style={{ fontSize: '0.8rem', fontWeight: 700, color: TEXT, display: 'inline-flex', alignItems: 'center', flexWrap: 'wrap' }}>{s.key}{q.stale && <StaleBadge />}</span>
                     <span style={{
                       fontSize: '0.6rem', color: SUBTEXT, background: 'rgba(255,255,255,0.06)',
                       borderRadius: 3, padding: '1px 5px'
