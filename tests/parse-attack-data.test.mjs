@@ -19,7 +19,9 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const repoRoot = join(__dirname, '..');
 const script = join(repoRoot, '.github', 'scripts', 'parse-attack-data.js');
 const stub = pathToFileURL(join(__dirname, 'helpers', 'stub-groq-fetch.mjs')).href;
-const bahrainFixture = join(repoRoot, 'public', 'data-bahrain.json');
+// Frozen copy of public/data-bahrain.json — the live file is rewritten by the
+// daily workflow, so tests must not assert fixed numbers against it
+const bahrainFixture = join(__dirname, 'fixtures', 'data-bahrain.json');
 
 const COUNTRIES = ['uae', 'bahrain', 'kuwait', 'qatar', 'saudi', 'israel', 'iran'];
 const TODAY = new Date().toISOString().slice(0, 10);
