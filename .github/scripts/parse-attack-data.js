@@ -198,13 +198,16 @@ function calculateTotal(entry) {
   return total || undefined;
 }
 
-// Fields summed into cumulative totals (also the fields replaced on revise)
-const SUM_FIELDS = [
+// Weapon fields replaced on revise — the prompt extracts no casualty counts,
+// so a revision must never touch killed/injured (or any other row field)
+const REVISE_FIELDS = [
   "ballisticDetected", "ballisticIntercepted", "ballisticEngaged", "ballisticImpacted",
   "cruiseDetected", "cruiseIntercepted", "cruiseEngaged", "cruiseImpacted",
   "dronesDetected", "dronesIntercepted", "dronesEngaged", "dronesImpacted",
-  "killed", "injured",
 ];
+
+// Fields summed into cumulative totals
+const SUM_FIELDS = [...REVISE_FIELDS, "killed", "injured"];
 
 function isValidEntryDate(dateStr) {
   if (typeof dateStr !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return false;
@@ -277,7 +280,7 @@ function mergeEntries(data, entries) {
     }
 
     console.log(`  Revising ${entry.date}: total ${existingTotal} -> ${entryTotal}`);
-    for (const field of SUM_FIELDS) {
+    for (const field of REVISE_FIELDS) {
       if (entry[field] !== undefined && entry[field] !== null) existing[field] = entry[field];
       else delete existing[field];
     }

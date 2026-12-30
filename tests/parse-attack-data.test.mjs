@@ -411,6 +411,33 @@ test('entry whose total exceeds its own counts is idempotent across runs', async
   assert.ok(!('revised' in readJson(dataPath(run, 'uae')).daily[0]), 're-read tweet must not mark the row revised');
 });
 
+test('a revision keeps killed/injured and other non-weapon fields', async () => {
+  const run = makeRun();
+  freshCaches(run);
+  writeCache(run, 'uae', { tweets: [tweet(1, 'uae tweet')] });
+  writeFileSync(dataPath(run, 'uae'), JSON.stringify({
+    daily: [{ date: TODAY, label: 'today', reportingType: 'intercepted', dronesIntercepted: 2, killed: 2, injured: 3, total: 2, source: 'https://x.com/a/status/0' }],
+    cumulative: { dronesIntercepted: 2, killed: 2, injured: 3 },
+    lastUpdated: new Date().toISOString(),
+  }));
+
+  const entries = [
+    { date: TODAY, reportingType: 'intercepted', dronesIntercepted: 9, total: 9, source: 'https://x.com/a/status/1' },
+  ];
+  const r = await runParser(baseEnv(run, { GROQ_STUB_ENTRIES: JSON.stringify(entries) }));
+
+  assert.strictEqual(r.code, 0, `stderr was: ${r.stderr}`);
+  const after = readJson(dataPath(run, 'uae'));
+  const row = after.daily.find(e => e.date === TODAY);
+  assert.strictEqual(row.dronesIntercepted, 9, 'weapon count is replaced');
+  assert.strictEqual(row.total, 9, 'total is replaced');
+  assert.strictEqual(row.killed, 2, 'killed must survive a revision');
+  assert.strictEqual(row.injured, 3, 'injured must survive a revision');
+  assert.strictEqual(after.cumulative.killed, 2, 'cumulative killed must not drop to 0');
+  assert.strictEqual(after.cumulative.injured, 3, 'cumulative injured must not drop to 0');
+  assert.strictEqual(after.cumulative.dronesIntercepted, 9, 'cumulative follows the weapon revision');
+});
+
 test('data files land in ATTACK_DATA_DIR and the log in PARSE_LOG', async () => {
   const run = makeRun();
   freshCaches(run);
