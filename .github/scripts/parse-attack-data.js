@@ -1,8 +1,20 @@
 #!/usr/bin/env node
 /**
  * parse-attack-data.js
- * Parse tweet cache and extract structured attack data using Claude CLI.
+ * Parse tweet cache and extract structured attack data (Groq on CI, Claude CLI locally).
  * Runs daily via CI to process new tweets from tweet-cache/{country}.json.
+ *
+ * Env:
+ *   GROQ_API_KEY    — required on CI (CI=true forces Groq; locally Claude CLI is tried first)
+ *   GROQ_MODEL      — Groq model (default: openai/gpt-oss-120b)
+ *   TWEET_CACHE_DIR — tweet cache directory (default: .github/scripts/tweet-cache)
+ *   ATTACK_DATA_DIR — data file directory (default: public)
+ *   PARSE_LOG       — processing log path (default: .github/scripts/parse-attack-data.log)
+ *   DRY_RUN         — "true" to skip writing data files
+ *
+ * Exit code: 0 when every country succeeded or had nothing to do; 1 when any
+ * country failed (missing/stale cache, LLM errors). A failed country's data
+ * file is left byte-identical.
  */
 
 import fs from "fs";
@@ -14,31 +26,68 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "../..");
 
 const DRY_RUN = process.env.DRY_RUN === "true";
-const BATCH_SIZE = 20;
+const BATCH_SIZE = 10;
 
-const COUNTRIES = ["uae", "bahrain", "qatar", "saudi", "israel", "iran"];
+const TWEET_WINDOW_MS = 48 * 60 * 60 * 1000;      // re-read tweets up to 48h before lastUpdated
+const CACHE_MAX_AGE_MS = 3 * 24 * 60 * 60 * 1000; // tweet cache older than 3 days is stale
+const MAX_RETRIES = 3;                            // per batch, on HTTP 429
+const MAX_RETRY_WAIT_S = 90;                      // longer wait means the daily quota is used up
+const MIN_ENTRY_DATE = Date.UTC(2026, 1, 27);     // earliest valid entry date: 2026-02-27
+
+const COUNTRIES = ["uae", "bahrain", "kuwait", "qatar", "saudi", "israel", "iran"];
+
+const CACHE_DIR = process.env.TWEET_CACHE_DIR || path.join(ROOT, ".github/scripts/tweet-cache");
+const DATA_DIR = process.env.ATTACK_DATA_DIR || path.join(ROOT, "public");
+const LOG_PATH = process.env.PARSE_LOG || path.join(ROOT, ".github/scripts/parse-attack-data.log");
 
 // --- LLM caller: Claude CLI with Groq fallback ---
+
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
 
 async function callGroq(prompt) {
   const apiKey = process.env.GROQ_API_KEY;
   if (!apiKey) throw new Error("GROQ_API_KEY not set");
-  const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-    method: "POST",
-    headers: { "Authorization": `Bearer ${apiKey}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      model: "llama-3.3-70b-versatile",
-      messages: [
-        { role: "system", content: SYSTEM_PROMPT },
-        { role: "user", content: prompt },
-      ],
-      max_tokens: 4096,
-      temperature: 0,
-    }),
-  });
-  if (!res.ok) throw new Error(`Groq HTTP ${res.status}: ${await res.text()}`);
-  const data = await res.json();
-  return data.choices[0].message.content;
+  const model = process.env.GROQ_MODEL || "openai/gpt-oss-120b";
+
+  for (let attempt = 0; ; attempt++) {
+    const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+      method: "POST",
+      headers: { "Authorization": `Bearer ${apiKey}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model,
+        messages: [
+          { role: "system", content: SYSTEM_PROMPT },
+          { role: "user", content: prompt },
+        ],
+        max_tokens: 4096,
+        temperature: 0,
+      }),
+    });
+
+    if (res.status === 429) {
+      const header = res.headers.get("retry-after");
+      let waitSec = 60;
+      if (header) {
+        const parsed = Number.parseInt(header, 10);
+        if (Number.isFinite(parsed) && parsed >= 0) waitSec = parsed;
+      }
+      if (waitSec > MAX_RETRY_WAIT_S) {
+        throw new Error(`Groq HTTP 429: retry-after ${waitSec}s (> ${MAX_RETRY_WAIT_S}s) — daily quota used up`);
+      }
+      if (attempt >= MAX_RETRIES) {
+        throw new Error(`Groq HTTP 429: gave up after ${MAX_RETRIES} retries`);
+      }
+      console.log(`  Groq rate-limited (429), waiting ${waitSec}s (retry ${attempt + 1}/${MAX_RETRIES})...`);
+      await sleep(waitSec * 1000);
+      continue;
+    }
+
+    if (!res.ok) throw new Error(`Groq HTTP ${res.status}: ${await res.text()}`);
+    const data = await res.json();
+    return data.choices[0].message.content;
+  }
 }
 
 function callClaudeCLI(prompt) {
@@ -98,6 +147,8 @@ function buildUserPrompt(country, tweets) {
 
 Extract attack data from these tweets. Use "engaged" if the tweet says "engaged", use "intercepted" if it says "intercepted" or uses Arabic interception terms. Use the date from the tweet timestamp (YYYY-MM-DD). Include the tweet URL as source.
 
+Use ONLY the numbers for that day. Ministry tweets often also report totals "since the start of the attacks" — ignore those cumulative totals and extract only the figures for that day.
+
 Expected JSON schema:
 ${schema}
 
@@ -147,102 +198,137 @@ function calculateTotal(entry) {
   return total || undefined;
 }
 
+// Fields summed into cumulative totals (also the fields replaced on revise)
+const SUM_FIELDS = [
+  "ballisticDetected", "ballisticIntercepted", "ballisticEngaged", "ballisticImpacted",
+  "cruiseDetected", "cruiseIntercepted", "cruiseEngaged", "cruiseImpacted",
+  "dronesDetected", "dronesIntercepted", "dronesEngaged", "dronesImpacted",
+  "killed", "injured",
+];
+
+function isValidEntryDate(dateStr) {
+  if (typeof dateStr !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return false;
+  const d = new Date(dateStr + "T00:00:00Z");
+  if (Number.isNaN(d.getTime())) return false;
+  // Reject dates the calendar rolls over, e.g. 2026-02-30 → 2026-03-02
+  if (d.toISOString().slice(0, 10) !== dateStr) return false;
+  if (d.getTime() < MIN_ENTRY_DATE) return false;
+  return dateStr <= new Date().toISOString().slice(0, 10); // string compare: YYYY-MM-DD
+}
+
+function effectiveTotal(row) {
+  const stored = typeof row.total === "number" ? row.total : 0;
+  const calc = calculateTotal(row) || 0;
+  return Math.max(stored, calc);
+}
+
+// Rows this parser could have written (x.com source, no numeric *Detected).
+// Hand-checked rows fail this check and must never be revised.
+function isParserWrittenRow(row) {
+  if (typeof row.source !== "string" || !row.source.includes("x.com")) return false;
+  return !["ballisticDetected", "cruiseDetected", "dronesDetected"].some(
+    f => typeof row[f] === "number"
+  );
+}
+
 // --- Merge Logic ---
 
 function mergeEntries(data, entries) {
-  const existingDates = new Set(data.daily.map(e => e.date));
-  let added = 0, skipped = 0;
+  const byDate = new Map(data.daily.map(e => [e.date, e]));
+  let added = 0, revised = 0, kept = 0;
 
   for (const entry of entries) {
-    if (existingDates.has(entry.date)) {
-      skipped++;
+    const existing = byDate.get(entry.date);
+
+    if (!existing) {
+      const dailyEntry = {
+        date: entry.date,
+        label: formatLabel(entry.date),
+        source: entry.source,
+      };
+      for (const field of ["reportingType", ...SUM_FIELDS, "notes"]) {
+        if (entry[field] !== undefined && entry[field] !== null) dailyEntry[field] = entry[field];
+      }
+      const total = calculateTotal(dailyEntry);
+      if (total !== undefined) dailyEntry.total = total;
+      else if (typeof entry.total === "number") dailyEntry.total = entry.total;
+
+      data.daily.push(dailyEntry);
+      byDate.set(entry.date, dailyEntry);
+      added++;
       continue;
     }
 
-    const dailyEntry = {
-      date: entry.date,
-      label: formatLabel(entry.date),
-      source: entry.source,
-    };
-
-    const fields = [
-      "reportingType",
-      "ballisticDetected", "ballisticIntercepted", "ballisticEngaged", "ballisticImpacted",
-      "cruiseDetected", "cruiseIntercepted", "cruiseEngaged",
-      "dronesDetected", "dronesIntercepted", "dronesEngaged", "dronesImpacted",
-      "killed", "injured", "notes",
-    ];
-
-    for (const field of fields) {
-      if (entry[field] !== undefined && entry[field] !== null) {
-        dailyEntry[field] = entry[field];
-      }
+    const entryTotal = effectiveTotal(entry);
+    const existingTotal = effectiveTotal(existing);
+    if (entryTotal <= existingTotal) {
+      kept++;
+      continue;
     }
 
-    const total = calculateTotal(dailyEntry);
-    if (total !== undefined) dailyEntry.total = total;
+    if (!isParserWrittenRow(existing)) {
+      console.log(`  Keeping hand-checked row for ${entry.date} (total ${existingTotal}, entry total ${entryTotal} larger)`);
+      kept++;
+      continue;
+    }
 
-    data.daily.push(dailyEntry);
-    existingDates.add(entry.date);
-    added++;
+    console.log(`  Revising ${entry.date}: total ${existingTotal} -> ${entryTotal}`);
+    for (const field of SUM_FIELDS) {
+      if (entry[field] !== undefined && entry[field] !== null) existing[field] = entry[field];
+      else delete existing[field];
+    }
+    if (entry.reportingType !== undefined && entry.reportingType !== null) {
+      existing.reportingType = entry.reportingType;
+    } else {
+      delete existing.reportingType;
+    }
+    existing.source = entry.source;
+    const calc = calculateTotal(existing);
+    if (calc !== undefined) existing.total = calc;
+    else if (typeof entry.total === "number") existing.total = entry.total;
+    else delete existing.total;
+    existing.revised = true;
+    revised++;
   }
 
   data.daily.sort((a, b) => a.date.localeCompare(b.date));
-  return { added, skipped };
+  return { added, revised, kept };
 }
 
-// --- Cumulative Recalculation ---
+// --- Cumulative Update (change-based, never rebuilt from daily[]) ---
 
-function recalculateCumulative(data) {
-  const cum = {};
+function dailyFieldSum(daily, field) {
+  return daily.reduce((acc, e) => acc + (typeof e[field] === "number" ? e[field] : 0), 0);
+}
 
-  const sumFields = [
-    "ballisticDetected", "ballisticIntercepted", "ballisticEngaged", "ballisticImpacted",
-    "cruiseDetected", "cruiseIntercepted", "cruiseEngaged", "cruiseImpacted",
-    "dronesDetected", "dronesIntercepted", "dronesEngaged", "dronesImpacted",
-    "killed", "injured",
-  ];
+function updateCumulative(data, sumsBefore) {
+  if (!data.cumulative) data.cumulative = {};
+  const cum = data.cumulative;
 
-  for (const field of sumFields) {
-    const hasValue = data.daily.some(e => typeof e[field] === "number");
-    if (hasValue) {
-      cum[field] = data.daily.reduce((acc, e) =>
-        acc + (typeof e[field] === "number" ? e[field] : 0), 0);
-    }
+  // new value = old value + (sum of daily rows after the merge − sum before);
+  // null/undefined counts as 0, and the field is only written when it changed
+  for (const field of SUM_FIELDS) {
+    const change = dailyFieldSum(data.daily, field) - (sumsBefore[field] || 0);
+    if (change === 0) continue;
+    const oldValue = typeof cum[field] === "number" ? cum[field] : 0;
+    cum[field] = oldValue + change;
   }
 
-  // Aggregate totals for ballistic/drones across reporting types
-  const ballisticEngagedSum = data.daily.reduce((acc, e) =>
-    acc + (typeof e.ballisticEngaged === "number" ? e.ballisticEngaged : 0), 0);
-  const dronesEngagedSum = data.daily.reduce((acc, e) =>
-    acc + (typeof e.dronesEngaged === "number" ? e.dronesEngaged : 0), 0);
-
-  if (ballisticEngagedSum > 0) {
-    cum.ballistic = (cum.ballisticDetected || 0) + ballisticEngagedSum;
+  // Aggregate ballistic/drones only when the engaged side moved
+  const ballisticEngagedChange =
+    dailyFieldSum(data.daily, "ballisticEngaged") - (sumsBefore.ballisticEngaged || 0);
+  if (ballisticEngagedChange !== 0) {
+    cum.ballistic =
+      (typeof cum.ballisticDetected === "number" ? cum.ballisticDetected : 0) +
+      (typeof cum.ballisticEngaged === "number" ? cum.ballisticEngaged : 0);
   }
-  if (dronesEngagedSum > 0) {
-    cum.drones = (cum.dronesDetected || 0) + dronesEngagedSum;
+  const dronesEngagedChange =
+    dailyFieldSum(data.daily, "dronesEngaged") - (sumsBefore.dronesEngaged || 0);
+  if (dronesEngagedChange !== 0) {
+    cum.drones =
+      (typeof cum.dronesDetected === "number" ? cum.dronesDetected : 0) +
+      (typeof cum.dronesEngaged === "number" ? cum.dronesEngaged : 0);
   }
-
-  // Preserve fields not derived from daily entries
-  const preserveFields = ["notes", "killedMilitary", "killedCivilian", "ballisticSea", "cruiseSea", "dronesSea"];
-  for (const field of preserveFields) {
-    if (data.cumulative && data.cumulative[field] !== undefined) {
-      cum[field] = data.cumulative[field];
-    }
-  }
-
-  // Preserve cumulative fields set from tweet cumulative data (only if higher)
-  const cumulativeOnlyFields = ["ballistic", "cruise", "drones"];
-  for (const field of cumulativeOnlyFields) {
-    if (data.cumulative && typeof data.cumulative[field] === "number") {
-      if (typeof cum[field] !== "number" || data.cumulative[field] > cum[field]) {
-        cum[field] = data.cumulative[field];
-      }
-    }
-  }
-
-  data.cumulative = cum;
 }
 
 // --- Per-Country Processing ---
@@ -251,15 +337,25 @@ async function processCountry(country) {
   console.log(`\nProcessing ${country}...`);
 
   // 1. Load tweet cache
-  const cachePath = path.join(ROOT, `.github/scripts/tweet-cache/${country}.json`);
+  const cachePath = path.join(CACHE_DIR, `${country}.json`);
   if (!fs.existsSync(cachePath)) {
-    console.log(`  Skipped: no cache file`);
-    return { country, status: "skipped", reason: "no cache file" };
+    throw new Error(`no tweet cache file: ${cachePath}`);
   }
   const cache = JSON.parse(fs.readFileSync(cachePath, "utf-8"));
 
-  // 2. Load country data
-  const dataPath = path.join(ROOT, `public/data-${country}.json`);
+  // 2. Cache freshness — fetchedAt is when the sync ran; a dead KB feed must
+  //    not produce a "fresh" cache
+  const fetchedAtMs = Date.parse(cache.fetchedAt);
+  if (!cache.fetchedAt || Number.isNaN(fetchedAtMs)) {
+    throw new Error(`missing or invalid fetchedAt in ${cachePath}`);
+  }
+  if (Date.now() - fetchedAtMs > CACHE_MAX_AGE_MS) {
+    console.log(`  STALE tweet cache for ${country}: ${cache.fetchedAt}`);
+    throw new Error(`stale tweet cache (fetchedAt: ${cache.fetchedAt})`);
+  }
+
+  // 3. Load country data
+  const dataPath = path.join(DATA_DIR, `data-${country}.json`);
   const data = fs.existsSync(dataPath)
     ? JSON.parse(fs.readFileSync(dataPath, "utf-8"))
     : { daily: [], cumulative: {}, lastUpdated: null };
@@ -267,48 +363,62 @@ async function processCountry(country) {
   if (!data.cumulative) data.cumulative = {};
   if (!data.daily) data.daily = [];
 
-  // 3. Filter new tweets (after lastUpdated)
+  // 4. Select tweets newer than lastUpdated minus 48h, so a tweet posted
+  //    before a run but synced after it is still read once
   const lastUpdated = data.lastUpdated ? new Date(data.lastUpdated) : new Date(0);
-  const newTweets = cache.tweets.filter(t => new Date(t.time) > lastUpdated);
+  const cutoff = new Date(lastUpdated.getTime() - TWEET_WINDOW_MS);
+  const newTweets = (cache.tweets || []).filter(t => new Date(t.time) > cutoff);
 
   if (newTweets.length === 0) {
     console.log(`  Skipped: no new tweets (lastUpdated: ${data.lastUpdated})`);
     return { country, status: "skipped", reason: "no new tweets" };
   }
 
-  console.log(`  Found ${newTweets.length} new tweets (after ${data.lastUpdated || "epoch"})`);
+  console.log(`  Found ${newTweets.length} new tweets (after ${cutoff.toISOString()})`);
 
-  // 4. Extract via Claude in batches
+  // 5. Extract in batches
   const allEntries = [];
   const allSkipped = [];
   for (let i = 0; i < newTweets.length; i += BATCH_SIZE) {
     const batch = newTweets.slice(i, i + BATCH_SIZE);
-    console.log(`  Calling Claude for batch ${Math.floor(i / BATCH_SIZE) + 1} (${batch.length} tweets)...`);
+    console.log(`  Extracting batch ${Math.floor(i / BATCH_SIZE) + 1} (${batch.length} tweets)...`);
     const result = await extractBatch(country, batch);
     if (result.entries) allEntries.push(...result.entries);
     if (result.skipped) allSkipped.push(...result.skipped);
   }
-  console.log(`  Claude extracted ${allEntries.length} entries, ${allSkipped.length} skipped`);
+  console.log(`  Extracted ${allEntries.length} entries, ${allSkipped.length} skipped`);
   if (allSkipped.length > 0) {
     for (const s of allSkipped) console.log(`    Skipped: ${s}`);
   }
 
-  if (allEntries.length === 0) {
-    console.log(`  No extractable data`);
-    return { country, status: "skipped", reason: "no Claude matches" };
+  // 6. Reject entries with impossible dates
+  const validEntries = [];
+  for (const entry of allEntries) {
+    if (isValidEntryDate(entry.date)) {
+      validEntries.push(entry);
+    } else {
+      console.log(`  Rejected entry with invalid date ${JSON.stringify(entry.date)} (source: ${entry.source || "unknown"})`);
+    }
   }
 
-  // 5. Merge entries (idempotent)
-  const { added, skipped } = mergeEntries(data, allEntries);
-  console.log(`  Merged: ${added} added, ${skipped} skipped`);
+  if (validEntries.length === 0) {
+    console.log(`  No extractable data`);
+    return { country, status: "skipped", reason: "no extractable data" };
+  }
 
-  // 6. Recalculate cumulative
-  recalculateCumulative(data);
+  // 7. Merge entries
+  const sumsBefore = {};
+  for (const field of SUM_FIELDS) sumsBefore[field] = dailyFieldSum(data.daily, field);
+  const { added, revised, kept } = mergeEntries(data, validEntries);
+  console.log(`  Merged: ${added} added, ${revised} revised, ${kept} kept`);
 
-  // 7. Update lastUpdated
+  // 8. Update cumulative totals by the delta of the daily sums
+  updateCumulative(data, sumsBefore);
+
+  // 9. Update lastUpdated
   data.lastUpdated = new Date().toISOString();
 
-  // 8. Write back
+  // 10. Write back
   if (DRY_RUN) {
     console.log(`  DRY RUN — would write to ${dataPath}`);
     console.log(`  New daily entries: ${JSON.stringify(data.daily.slice(-3), null, 2)}`);
@@ -317,34 +427,47 @@ async function processCountry(country) {
     console.log(`  Wrote ${dataPath}`);
   }
 
-  return { country, status: "updated", added, skipped };
+  return { country, status: "updated", added, revised, kept };
 }
 
 // --- Main ---
 
 async function main() {
-  console.log("=== parse-attack-data.js (claude) ===");
+  console.log("=== parse-attack-data.js ===");
   console.log(`Date: ${new Date().toISOString()}`);
   console.log(`Dry run: ${DRY_RUN}`);
 
   const log = [];
+  let failures = 0;
 
   for (const country of COUNTRIES) {
-    const result = await processCountry(country);
-    log.push(result);
+    try {
+      const result = await processCountry(country);
+      log.push(result);
+    } catch (e) {
+      console.error(`  Failed: ${e.message}`);
+      log.push({ country, status: "failed", reason: e.message });
+      failures++;
+    }
   }
 
-  // Write processing log
-  const logPath = path.join(ROOT, ".github/scripts/parse-attack-data.log");
-  fs.writeFileSync(logPath, JSON.stringify(log, null, 2) + "\n");
-  console.log(`\nLog written to ${logPath}`);
+  // Always write the processing log
+  fs.mkdirSync(path.dirname(LOG_PATH), { recursive: true });
+  fs.writeFileSync(LOG_PATH, JSON.stringify(log, null, 2) + "\n");
+  console.log(`\nLog written to ${LOG_PATH}`);
 
   // Summary
   console.log("\n=== Summary ===");
   for (const entry of log) {
     const detail = entry.added !== undefined ? ` (+${entry.added} entries)` : "";
-    console.log(`  ${entry.country}: ${entry.status}${detail}`);
+    const reason = entry.reason ? ` — ${entry.reason}` : "";
+    console.log(`  ${entry.country}: ${entry.status}${detail}${reason}`);
+  }
+
+  if (failures > 0) {
+    console.error(`\n${failures} of ${COUNTRIES.length} countries failed`);
+    process.exitCode = 1;
   }
 }
 
-main();
+main().catch(e => { console.error(e); process.exit(1); });
