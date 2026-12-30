@@ -1,4 +1,5 @@
 import { useState, useRef } from 'react';
+import { formatUpdated } from '../lib/marketTime';
 
 const CARD_BG = 'rgba(255,255,255,0.08)';
 const GLASS_BORDER = 'rgba(255,255,255,0.11)';
@@ -86,7 +87,7 @@ export default function MarketPanel({ data, error, lastUpdated, loading, refetch
   const brent = data?.['BZ=F']?.price ?? 0;
   const wti = data?.['CL=F']?.price ?? 0;
   const spread = brent - wti;
-  const isStale = lastUpdated && (Date.now() - lastUpdated.getTime() > 300_000);
+  const { text: updatedText, isStale } = formatUpdated(lastUpdated);
 
   return (
     <div style={{
@@ -101,9 +102,9 @@ export default function MarketPanel({ data, error, lastUpdated, loading, refetch
         </h3>
         <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
           <span style={{ fontSize: '0.65rem', color: SUBTEXT }}>Delayed up to 30 min</span>
-          {lastUpdated && (
+          {updatedText && (
             <span style={{ fontSize: '0.65rem', color: isStale ? '#F59E0B' : SUBTEXT }}>
-              {isStale ? 'Stale — ' : ''}{lastUpdated.toLocaleTimeString()}
+              {updatedText}
             </span>
           )}
           <button onClick={refetch} aria-label="Refresh market data" style={{
