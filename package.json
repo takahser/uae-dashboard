@@ -7,7 +7,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "fetch": "node scripts/fetch-tweets.js",
-    "test": "node --experimental-vm-modules tests/bonds-data.test.js && node --test tests/no-api-key-literals.test.mjs tests/fetch-bonds-env.test.mjs"
+    "test": "node --experimental-vm-modules tests/bonds-data.test.js && node --test tests/no-api-key-literals.test.mjs tests/fetch-bonds-env.test.mjs tests/fetch-flights-fr24.test.mjs tests/correct-yesterday-flights.test.mjs tests/repair-flight-sources.test.mjs tests/flight-capacity.test.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.39.0",
