@@ -3,6 +3,9 @@ on:
   schedule:
     - cron: "0 6 * * *"
   workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -24,5 +27,12 @@ jobs:
           eval "$(python scripts/extract-health-values.py bonds)"
           python scripts/write-health.py bonds --method treasury-boe-mof --source-url "https://home.treasury.gov/" ${BONDS_OLD:+--old-value "$BONDS_OLD"} ${BONDS_NEW:+--new-value "$BONDS_NEW"}
       - uses: stefanzweifel/git-auto-commit-action@v5
+        id: commit
         with:
           commit_message: "data: update bond market yields"
+
+      - name: Trigger deploy
+        if: steps.commit.outputs.changes_detected == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy-pages.yml --ref main --repo "$GITHUB_REPOSITORY"
