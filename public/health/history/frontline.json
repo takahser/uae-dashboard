@@ -1,5 +1,12 @@
 [
   {
+    "timestamp": "2026-12-31T05:29:49Z",
+    "old_value": "54.23",
+    "new_value": "54.03",
+    "method": "yahoo-finance",
+    "source_url": "https://finance.yahoo.com/quote/FRO"
+  },
+  {
     "timestamp": "2026-12-31T02:57:13Z",
     "old_value": "54.23",
     "new_value": "54.03",
@@ -619,13 +626,6 @@
     "timestamp": "2026-12-02T04:09:56Z",
     "old_value": "48.41",
     "new_value": "49.42",
-    "method": "yahoo-finance",
-    "source_url": "https://finance.yahoo.com/quote/FRO"
-  },
-  {
-    "timestamp": "2026-12-01T06:42:16Z",
-    "old_value": "47.66",
-    "new_value": "48.41",
     "method": "yahoo-finance",
     "source_url": "https://finance.yahoo.com/quote/FRO"
   }
