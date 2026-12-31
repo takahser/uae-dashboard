@@ -7,7 +7,7 @@ on:
 
 jobs:
   scrape-flights:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # Playwright 1.58.2 does not support ubuntu 26.04
     timeout-minutes: 30
     permissions:
       contents: write
@@ -67,11 +67,17 @@ jobs:
 
       # ── Aggregate results ──
 
-      - name: Update flight_others health
+      # Verification stamps only: these scrapes fill verification logs and
+      # must not mark the dashboard's flight data as fresh.
+      - name: Write verification health stamps
+        if: always()
         run: |
-          python scripts/write-health.py flight_others \
-            --method="playwright-aggregate" \
-            --new-value="phase2-run"
+          st() { if [ "$1" = "success" ]; then echo ok; else echo failed; fi; }
+          python scripts/write-health.py verify_auh --status "$(st '${{ steps.auh.outcome }}')" || true
+          python scripts/write-health.py verify_dwc --status "$(st '${{ steps.dwc.outcome }}')" || true
+          python scripts/write-health.py verify_mct --status "$(st '${{ steps.mct.outcome }}')" || true
+          python scripts/write-health.py verify_ruh --status "$(st '${{ steps.ruh.outcome }}')" || true
+          python scripts/write-health.py verify_tlv --status "$(st '${{ steps.tlv.outcome }}')" || true
 
       - name: Generate scrape summary
         if: always()
@@ -99,4 +105,18 @@ jobs:
             git commit -m "chore: log playwright flight data $(date -u +%Y-%m-%d)"
             git pull --rebase origin main
             git push
+          fi
+
+      - name: Fail workflow on fetch failure
+        if: always()
+        run: |
+          FAILED=""
+          if [ "${{ steps.auh.outcome }}" != "success" ]; then FAILED="$FAILED Scrape AUH"; fi
+          if [ "${{ steps.dwc.outcome }}" != "success" ]; then FAILED="$FAILED Scrape DWC"; fi
+          if [ "${{ steps.mct.outcome }}" != "success" ]; then FAILED="$FAILED Scrape MCT"; fi
+          if [ "${{ steps.ruh.outcome }}" != "success" ]; then FAILED="$FAILED Scrape RUH"; fi
+          if [ "${{ steps.tlv.outcome }}" != "success" ]; then FAILED="$FAILED Scrape TLV"; fi
+          if [ -n "$FAILED" ]; then
+            echo "::error::Failed steps:$FAILED"
+            exit 1
           fi
