@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import FlightChart from '../components/FlightChart';
+import { getCapacity, formatFlightDate, isYesterday } from '../lib/flightCapacity';
 
 const BG = '#050B1A';
 const CARD_BG = 'rgba(255,255,255,0.08)';
@@ -23,16 +24,9 @@ const AIRPORTS = [
   { code: 'IKA', name: 'Imam Khomeini International', country: 'Iran', flag: '\u{1F1EE}\u{1F1F7}', file: 'data-flights-ika.json' },
 ];
 
-function getCapacity(data) {
-  if (!data?.daily?.length || !data.preConflictAvg) return null;
-  const today = new Date().toISOString().slice(0, 10);
-  const yesterday = data.daily.filter(d => d.date < today).at(-1);
-  if (!yesterday) return null;
-  return { pct: Math.round((yesterday.total / data.preConflictAvg) * 100), yesterdayTotal: yesterday.total, baseline: data.preConflictAvg };
-}
+const STALE_GREY = '#6B7280';
 
 function getTrafficLight(cap) {
-  if (!cap) return { color: '#6B7280', label: 'No data' };
   if (cap.pct >= 80) return { color: '#34D399', label: 'Operational' };
   if (cap.pct >= 20) return { color: '#F59E0B', label: 'Partial' };
   return { color: '#EF4444', label: 'Restricted' };
@@ -47,16 +41,19 @@ const COUNTRY_GROUPS = [
   { country: "Iran",         flag: "🇮🇷", codes: ["IKA"] },
 ];
 
-function AirportCard({ airport, data }) {
+export function AirportCard({ airport, data }) {
   const cap = getCapacity(data);
-  const light = getTrafficLight(cap);
+  const light = cap && !cap.stale ? getTrafficLight(cap) : null;
+  const dayLabel = light
+    ? (isYesterday(cap.date) ? 'Yesterday' : formatFlightDate(cap.date))
+    : null;
 
   return (
     <div style={{
       background: CARD_BG,
       backdropFilter: GLASS_BLUR,
       border: `1px solid ${GLASS_BORDER}`,
-      borderLeft: `3px solid ${light.color}`,
+      borderLeft: `3px solid ${light ? light.color : STALE_GREY}`,
       borderRadius: GLASS_RADIUS,
       padding: 24,
       display: 'flex',
@@ -75,20 +72,29 @@ function AirportCard({ airport, data }) {
         <div style={{ fontSize: '0.8rem', color: SUBTEXT }}>{data?.airportName || airport.name}</div>
       </div>
 
-      {/* Capacity */}
-      <div>
-        <div style={{ fontSize: '2rem', fontWeight: 700, color: light.color, lineHeight: 1.1 }}>
-          {cap ? `${cap.pct}%` : '—'}
-        </div>
-        <div style={{ fontSize: '0.8rem', fontWeight: 600, color: light.color, marginTop: 2 }}>
-          {light.label}
-        </div>
-        {cap && (
-          <div style={{ fontSize: 11, color: SUBTEXT, marginTop: 6 }}>
-            Yesterday: {cap.yesterdayTotal.toLocaleString()} flights · Baseline: {cap.baseline.toLocaleString()}/day
+      {/* Capacity — only shown from a recent, verified (sourced, non-provisional) count */}
+      {light ? (
+        <div>
+          <div style={{ fontSize: '2rem', fontWeight: 700, color: light.color, lineHeight: 1.1 }}>
+            {cap.pct}%
           </div>
-        )}
-      </div>
+          <div style={{ fontSize: '0.8rem', fontWeight: 600, color: light.color, marginTop: 2 }}>
+            {light.label}
+          </div>
+          <div style={{ fontSize: 11, color: SUBTEXT, marginTop: 6 }}>
+            {dayLabel}: {cap.total.toLocaleString()} flights · Baseline: {cap.baseline.toLocaleString()}/day
+          </div>
+        </div>
+      ) : (
+        <div>
+          <div style={{ fontSize: '2rem', fontWeight: 700, color: STALE_GREY, lineHeight: 1.1 }}>
+            —
+          </div>
+          <div style={{ fontSize: '0.8rem', fontWeight: 600, color: STALE_GREY, marginTop: 2 }}>
+            {cap?.stale ? `No recent data (last: ${formatFlightDate(cap.lastDate)})` : 'No recent data'}
+          </div>
+        </div>
+      )}
 
       {/* Today scheduled */}
       {data?.todayTotal != null && (

@@ -41,6 +41,18 @@ jobs:
       - name: Test — fetch-bonds env handling
         run: node --test tests/fetch-bonds-env.test.mjs
 
+      - name: Test — FR24 flight fetch
+        run: node --test tests/fetch-flights-fr24.test.mjs
+
+      - name: Test — correct-yesterday flight data
+        run: node --test tests/correct-yesterday-flights.test.mjs
+
+      - name: Test — repair flight sources
+        run: node --test tests/repair-flight-sources.test.mjs
+
+      - name: Test — flight capacity + airport cards
+        run: node --test tests/flight-capacity.test.mjs
+
   python-lint:
     runs-on: ubuntu-latest
     steps:
