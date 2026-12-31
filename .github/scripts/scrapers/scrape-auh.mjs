@@ -8,7 +8,6 @@
  *   day   : 0 = today, -1 = yesterday, 1 = tomorrow
  * No authentication required — works as a plain HTTP GET.
  */
-import { updateHealth } from '../lib/health-writer.mjs';
 import { writeFileSync, readFileSync, mkdirSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
@@ -122,13 +121,6 @@ async function scrapeAUH() {
       // Non-fatal — verification log is still written
     }
 
-    // Update health
-    updateHealth('flight_auh', {
-      newValue: String(result.total),
-      method: 'direct-api',
-      sourceUrl: 'zayedinternationalairport.ae/api/zayed/flight',
-    });
-
     console.log(`[AUH] ✅ ${result.total} flights (${departures} dep, ${arrivals} arr) for ${dateStr}`);
     return result;
 
@@ -159,7 +151,9 @@ async function scrapeAUH() {
 const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
 if (isMain) {
   scrapeAUH().then(result => {
-    if (!result) process.exit(1);
+    // AUH also fails on a total of 0 — an empty count means the API
+    // answered but yielded no flights (the pattern seen before the 403s).
+    if (!result || result.success === false || result.total === 0) process.exit(1);
   }).catch(err => {
     console.error('[AUH] Fatal:', err);
     process.exit(1);

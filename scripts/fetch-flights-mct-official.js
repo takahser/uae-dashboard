@@ -204,6 +204,8 @@ async function main() {
 
   console.log(`  Today (Oman): ${todayStr}`);
 
+  let fetchFailed = false;
+
   // Check if we already have today's data from official source
   const todayEntry = existing.daily.find(d => d.date === todayStr);
   const isFromOfficial = todayEntry?.source === "muscatairport.co.om";
@@ -214,7 +216,7 @@ async function main() {
     try {
       const dayData = await getTodayData(todayStr);
       dayData.source = "muscatairport.co.om";
-      
+
       // Replace or add today's data
       const existingIndex = existing.daily.findIndex(d => d.date === todayStr);
       if (existingIndex >= 0) {
@@ -222,11 +224,13 @@ async function main() {
       } else {
         existing.daily.push(dayData);
       }
-      
+
       console.log(`  Added/updated today: ${dayData.total} flights`);
     } catch (e) {
       console.error(`  Error fetching today: ${e.message}`);
-      // Continue with existing data
+      fetchFailed = true;
+      // Continue with existing data — the file is still written, but the
+      // process exits 1 below so the workflow step is marked failed.
     }
   }
 
@@ -256,6 +260,10 @@ async function main() {
     console.log(`  Baseline avg: ${existing.baselineDailyAvg.total} flights/day`);
   }
   console.log("Done.");
+
+  if (fetchFailed) {
+    process.exit(1);
+  }
 }
 
 main().catch(e => {
