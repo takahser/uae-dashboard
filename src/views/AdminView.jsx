@@ -1,21 +1,9 @@
 import React, { useState, useEffect, useCallback } from "react";
+import { colors, getStatus, relativeTime } from "../lib/healthStatus.js";
 
 const PASS = "serayaMachtStatistik";
 const REFRESH_INTERVAL = 60000;
 const MOBILE_BREAKPOINT = 640;
-
-const colors = {
-  bg: "#0A1628",
-  card: "rgba(255,255,255,0.03)",
-  border: "rgba(255,255,255,0.08)",
-  text: "#E2E8F0",
-  subtext: "#9CA3AF",
-  accent: "#F59E0B",
-  red: "#EF4444",
-  orange: "#F59E0B",
-  green: "#10B981",
-  gray: "#6B7280",
-};
 
 const font = '"DM Sans", system-ui, sans-serif';
 
@@ -34,67 +22,7 @@ function categoryWithEmoji(cat) {
   return emoji ? `${emoji} ${cat}` : cat;
 }
 
-function relativeTime(ts) {
-  if (!ts) return "never";
-  const s = (Date.now() - Date.parse(ts)) / 1000;
-  if (s < 60) return "just now";
-  if (s < 3600) return Math.floor(s / 60) + " min ago";
-  if (s < 86400) return Math.floor(s / 3600) + "h ago";
-  return Math.floor(s / 86400) + " days ago";
-}
-
-function getStatus(src) {
-  const now = Date.now();
-
-  if (src.type === "event") {
-    if (!src.last_updated) {
-      return { status: "never", dot: colors.red, icon: "🔴", label: "never updated" };
-    }
-    const ageHours = (Date.now() - Date.parse(src.last_updated)) / 3600000;
-    const threshold = src.stale_after_hours || 36;
-    if (ageHours < threshold) {
-      return { status: "ok", dot: colors.green, icon: "🟢", label: "last update: " + relativeTime(src.last_updated) };
-    }
-    if (ageHours < 48) {
-      return { status: "warning", dot: colors.orange, icon: "🟠", label: "last update: " + relativeTime(src.last_updated) };
-    }
-    return { status: "critical", dot: colors.red, icon: "🔴", label: "last update: " + relativeTime(src.last_updated) };
-  }
-
-  if (src.override && src.override.until && Date.parse(src.override.until) > now) {
-    return {
-      status: "override",
-      dot: colors.gray,
-      icon: "\u26AB",
-      label: src.override.note || "override active",
-    };
-  }
-
-  if (src.last_updated === null || src.last_updated === undefined) {
-    return { status: "never", dot: colors.red, icon: "\uD83D\uDD34", label: "never updated" };
-  }
-
-  if (src.market_hours_only === true && src.trading_days) {
-    const dayUTC = new Date().getUTCDay();
-    if (src.trading_days === "mon-fri" && (dayUTC === 0 || dayUTC === 6)) {
-      return { status: "closed", dot: colors.green, icon: "\uD83D\uDFE2", label: "(market closed)" };
-    }
-    if (src.trading_days === "sun-thu" && (dayUTC === 5 || dayUTC === 6)) {
-      return { status: "closed", dot: colors.green, icon: "\uD83D\uDFE2", label: "(market closed)" };
-    }
-  }
-
-  const ageHours = (now - Date.parse(src.last_updated)) / 3600000;
-  if (ageHours < src.stale_after_hours) {
-    return { status: "ok", dot: colors.green, icon: "\uD83D\uDFE2", label: "ok" };
-  }
-  if (ageHours < 48) {
-    return { status: "warning", dot: colors.orange, icon: "\uD83D\uDFE0", label: "warning" };
-  }
-  return { status: "critical", dot: colors.red, icon: "\uD83D\uDD34", label: "critical" };
-}
-
-const sortOrder = { critical: 0, never: 0, warning: 1, override: 2, event: 3, closed: 4, ok: 4 };
+const sortOrder = { error: 0, critical: 1, never: 1, warning: 2, override: 3, event: 4, closed: 5, ok: 5 };
 
 function HistorySlideOver({ source, history, loading, notFound, onClose }) {
   if (!source) return null;
@@ -316,7 +244,7 @@ export default function AdminView({ onBack }) {
   const counts = { critical: 0, warning: 0, ok: 0, override: 0, event: 0 };
   enriched.forEach((s) => {
     const st = s._st.status;
-    if (st === "critical" || st === "never") counts.critical++;
+    if (st === "critical" || st === "never" || st === "error") counts.critical++;
     else if (st === "warning") counts.warning++;
     else if (st === "ok" || st === "closed") counts.ok++;
     else if (st === "override") counts.override++;
@@ -507,6 +435,9 @@ export default function AdminView({ onBack }) {
                         ? rel
                         : "never"}
                       {s._st.status === "closed" && " " + s._st.label}
+                      {s._st.status === "error" && (
+                        <span style={{ color: colors.red }}> {s._st.label}</span>
+                      )}
                     </div>
                     {s.last_updated && s._st.status !== "event" && s._st.status !== "override" && (
                       <div style={{ fontSize: 11, color: colors.subtext, marginTop: 1 }}>{abs}</div>
@@ -550,6 +481,11 @@ export default function AdminView({ onBack }) {
                         {s.last_updated ? rel : "never"}
                         {s._st.status === "closed" && (
                           <span style={{ color: colors.subtext, fontSize: 12, marginLeft: 6 }}>
+                            {s._st.label}
+                          </span>
+                        )}
+                        {s._st.status === "error" && (
+                          <span style={{ color: colors.red, fontSize: 12, marginLeft: 6 }}>
                             {s._st.label}
                           </span>
                         )}
