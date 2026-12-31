@@ -1,5 +1,12 @@
 [
   {
+    "timestamp": "2026-12-31T10:30:56Z",
+    "old_value": "78.93",
+    "new_value": "80.55",
+    "method": "yahoo-finance",
+    "source_url": "https://finance.yahoo.com/quote/CL=F"
+  },
+  {
     "timestamp": "2026-12-31T05:29:49Z",
     "old_value": "78.93",
     "new_value": "79.19",
@@ -619,13 +626,6 @@
     "timestamp": "2026-12-03T04:09:58Z",
     "old_value": "86.99",
     "new_value": "87.01",
-    "method": "yahoo-finance",
-    "source_url": "https://finance.yahoo.com/quote/CL=F"
-  },
-  {
-    "timestamp": "2026-12-02T04:09:56Z",
-    "old_value": "86.41",
-    "new_value": "86.72",
     "method": "yahoo-finance",
     "source_url": "https://finance.yahoo.com/quote/CL=F"
   }
