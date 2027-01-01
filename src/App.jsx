@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer,
-  LineChart, Line, AreaChart, Area, PieChart, Pie, Cell, ComposedChart, ReferenceLine,
+  LineChart, Line, AreaChart, Area, PieChart, Pie, Cell, ComposedChart,
 } from "recharts";
 import { MapContainer, TileLayer, CircleMarker, Popup, Tooltip as LTooltip } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
@@ -628,12 +628,6 @@ function Dashboard({ initialTab, initialCountry, onBack }) {
   });
   const [showExperimental, setShowExperimental] = useState(false);
   const [mapModalCountry, setMapModalCountry] = useState(null);
-  const [flightData, setFlightData] = useState(null);
-  const [flightDataDwc, setFlightDataDwc] = useState(null);
-  const [flightDataAuh, setFlightDataAuh] = useState(null);
-  const [flightDataMct, setFlightDataMct] = useState(null);
-  const [flightDataDoh, setFlightDataDoh] = useState(null);
-  const [selectedAirport, setSelectedAirport] = useState("DXB");
   const [experimental, setExperimental] = useState(() => {
     try { return localStorage.getItem("ww3_experimental") === "true"; } catch { return false; }
   });
@@ -671,12 +665,6 @@ function Dashboard({ initialTab, initialCountry, onBack }) {
       if (Object.keys(data).length === 0) { setError("Failed to load data files"); return; }
       setAllData(data);
     }).catch(() => setError("Failed to load data files"));
-    // Load flight data for all airports
-    fetch(base + "data-flights-dxb.json").then(r => r.ok ? r.json() : null).then(d => setFlightData(d)).catch(() => {});
-    fetch(base + "data-flights-dwc.json").then(r => r.ok ? r.json() : null).then(d => setFlightDataDwc(d)).catch(() => {});
-    fetch(base + "data-flights-auh.json").then(r => r.ok ? r.json() : null).then(d => setFlightDataAuh(d)).catch(() => {});
-    fetch(base + "data-flights-mct.json").then(r => r.ok ? r.json() : null).then(d => setFlightDataMct(d)).catch(() => {});
-    fetch(base + "data-flights-doh.json").then(r => r.ok ? r.json() : null).then(d => setFlightDataDoh(d)).catch(() => {});
   }, []);
 
   if (error) return <div style={{ background: BG, color: IMPACTED, padding: 40, fontFamily: DM_SANS }}>{error}</div>;
@@ -2276,205 +2264,6 @@ function Dashboard({ initialTab, initialCountry, onBack }) {
                 fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: DM_SANS,
               }}>&rarr; Open Flight Tracker</button>
             </div>
-          </div>
-        );
-        const airportDataMap = { DXB: flightData, DWC: flightDataDwc, AUH: flightDataAuh, MCT: flightDataMct, DOH: flightDataDoh };
-        const airportCodes = ["DXB", "DWC", "AUH", "MCT", "DOH"];
-        const currentFlightData = airportDataMap[selectedAirport];
-
-        if (!currentFlightData || !currentFlightData.daily || currentFlightData.daily.length === 0) return (
-          <div style={{ padding: "0 20px" }}>
-            {/* Airport sub-tabs */}
-            <div style={{ display: "flex", gap: 8, marginBottom: 20, flexWrap: "wrap" }}>
-              {airportCodes.map(code => {
-                const airportInfo = { DXB: "Dubai Intl — UAE", DWC: "Al Maktoum Intl — UAE", AUH: "Abu Dhabi Intl — UAE", MCT: "Muscat Intl — Oman", DOH: "Hamad Intl — Qatar" };
-                const isActive = selectedAirport === code;
-                return (
-                  <button key={code} onClick={() => setSelectedAirport(code)} style={{
-                    padding: "6px 16px", borderRadius: GLASS_RADIUS, border: isActive ? "none" : GLASS_BORDER, cursor: "pointer",
-                    background: isActive ? "linear-gradient(135deg, #F59E0B, #D97706)" : "#FFFFFF0A",
-                    color: isActive ? "#050B1A" : TEXT,
-                    textAlign: "left",
-                  }}>
-                    <div style={{ fontSize: 13, fontWeight: 600 }}>{code}</div>
-                    {isActive && <div style={{ fontSize: 10, fontWeight: 400, opacity: 0.85, marginTop: 1 }}>{airportInfo[code]}</div>}
-                  </button>
-                );
-              })}
-            </div>
-            <div style={{ padding: 40, textAlign: "center", color: SUBTEXT }}>{t("flights.noData")}</div>
-          </div>
-        );
-
-        const FLIGHT_GREEN = "#34D399";
-        const FLIGHT_AMBER = "#F59E0B";
-        const FLIGHT_RED = "#F87171";
-        const FLIGHT_BLUE = "#3B82F6";
-
-        const baseline = currentFlightData.baselineDailyAvg || { total: 0, departures: 0, arrivals: 0, regions: {} };
-        const daily = currentFlightData.daily || [];
-
-        // Split into pre-conflict and conflict periods
-        const conflictStart = "2026-02-28";
-        const preConflictDays = daily.filter(d => d.date < conflictStart);
-        const conflictDays = daily.filter(d => d.date >= conflictStart);
-
-        // Chart data for main timeline
-        const conflictStartLabel = new Date(conflictStart + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short" });
-        const chartData = daily.map(d => ({
-          date: d.date.slice(5),
-          label: new Date(d.date + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short" }),
-          total: d.total,
-          departures: d.departures,
-          arrivals: d.arrivals,
-          baseline: baseline.total,
-          capacity: d.total > 0 && baseline.total > 0 ? Math.round((d.total / baseline.total) * 100) : 0,
-        }));
-
-        // Latest day stats
-        const latest = conflictDays.length > 0 ? conflictDays[conflictDays.length - 1] : null;
-        const latestCapacity = latest && baseline.total > 0 ? Math.round((latest.total / baseline.total) * 100) : 0;
-
-        // Regional breakdown for latest conflict day vs baseline
-        const REGION_KEYS = ["Middle East", "Europe", "South Asia", "Asia-Pacific", "Africa", "Americas"];
-        const regionI18n = {
-          "Middle East": t("flights.middleEast"), "Europe": t("flights.europe"),
-          "South Asia": t("flights.southAsia"), "Asia-Pacific": t("flights.asiaPacific"),
-          "Africa": t("flights.africa"), "Americas": t("flights.americas"),
-        };
-        const regionColors = {
-          "Middle East": "#F59E0B", "Europe": "#3B82F6", "South Asia": "#34D399",
-          "Asia-Pacific": "#A78BFA", "Africa": "#FB923C", "Americas": "#F87171",
-        };
-
-        const regionalChartData = REGION_KEYS.map(r => ({
-          region: regionI18n[r] || r,
-          baseline: baseline.regions[r] || 0,
-          current: latest ? (latest.regions[r] || 0) : 0,
-          color: regionColors[r],
-        }));
-
-        // Regional time series
-        const regionalTimeSeries = REGION_KEYS.map(r => ({
-          key: r,
-          label: regionI18n[r] || r,
-          color: regionColors[r],
-          data: daily.map(d => ({
-            label: new Date(d.date + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short" }),
-            value: d.regions[r] || 0,
-            baseline: baseline.regions[r] || 0,
-          })),
-        }));
-
-        return (
-          <div style={{ padding: "0 20px" }}>
-            {/* Title */}
-            <div style={{ marginBottom: 12 }}>
-              <h2 style={{ margin: 0, fontSize: 18, fontWeight: 700, color: TEXT }}>{t("flights.title")}</h2>
-              <div style={{ fontSize: 12, color: SUBTEXT, marginTop: 4 }}>{t("flights.subtitle")}</div>
-            </div>
-
-            {/* Airport sub-tabs */}
-            <div style={{ display: "flex", gap: 8, marginBottom: 20, flexWrap: "wrap" }}>
-              {airportCodes.map(code => {
-                const airportInfo = { DXB: "Dubai Intl — UAE", DWC: "Al Maktoum Intl — UAE", AUH: "Abu Dhabi Intl — UAE", MCT: "Muscat Intl — Oman", DOH: "Hamad Intl — Qatar" };
-                const isActive = selectedAirport === code;
-                return (
-                  <button key={code} onClick={() => setSelectedAirport(code)} style={{
-                    padding: "6px 16px", borderRadius: GLASS_RADIUS, border: isActive ? "none" : GLASS_BORDER, cursor: "pointer",
-                    background: isActive ? "linear-gradient(135deg, #F59E0B, #D97706)" : "#FFFFFF0A",
-                    color: isActive ? "#050B1A" : TEXT,
-                    textAlign: "left",
-                  }}>
-                    <div style={{ fontSize: 13, fontWeight: 600 }}>{code}</div>
-                    {isActive && <div style={{ fontSize: 10, fontWeight: 400, opacity: 0.85, marginTop: 1 }}>{airportInfo[code]}</div>}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Summary stat cards */}
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: 12, marginBottom: 24 }}>
-              <StatCard label={t("flights.preConflict")} value={baseline.total.toLocaleString()} sub={t("flights.flightsPerDay")} color={FLIGHT_GREEN} />
-              <StatCard label={t("flights.total") + (latest ? ` (${new Date(latest.date + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short" })})` : "")} value={latest ? latest.total.toLocaleString() : "—"} sub={latest ? `${t("flights.departures")}: ${latest.departures} / ${t("flights.arrivals")}: ${latest.arrivals}` : ""} color={latestCapacity > 50 ? FLIGHT_AMBER : FLIGHT_RED} />
-              <StatCard label={t("flights.currentCapacity")} value={`${latestCapacity}%`} sub={`${t("flights.baseline")}: 100%`} color={latestCapacity > 50 ? FLIGHT_AMBER : FLIGHT_RED} />
-            </div>
-
-            {/* Main chart: daily flights vs baseline */}
-            <div style={{ background: CARD_BG, backdropFilter: GLASS_BLUR, border: GLASS_BORDER, borderRadius: GLASS_RADIUS, padding: 20, marginBottom: 24 }}>
-              <h3 style={{ margin: "0 0 16px", fontSize: 14, fontWeight: 600, color: TEXT }}>{t("flights.total")} — {selectedAirport}</h3>
-              <ResponsiveContainer width="100%" height={300}>
-                <ComposedChart data={chartData} barCategoryGap="15%">
-                  <CartesianGrid strokeDasharray="3 3" stroke={BORDER} vertical={false} />
-                  <XAxis dataKey="label" tick={{ fill: TEXT, fontSize: 10 }} axisLine={false} interval={0} angle={-45} textAnchor="end" height={50} />
-                  <YAxis tick={{ fill: SUBTEXT, fontSize: 10 }} axisLine={false} />
-                  <Tooltip content={<CustomTooltip />} />
-                  <Legend wrapperStyle={{ fontSize: 11 }} />
-                  <ReferenceLine x={conflictStartLabel} stroke={FLIGHT_RED} strokeDasharray="4 2" strokeWidth={1.5} label={{ value: "Conflict start", position: "top", fill: FLIGHT_RED, fontSize: 9 }} />
-                  <Bar dataKey="departures" name={t("flights.departures")} fill={FLIGHT_BLUE} stackId="flights" radius={[0, 0, 0, 0]} />
-                  <Bar dataKey="arrivals" name={t("flights.arrivals")} fill={FLIGHT_GREEN} stackId="flights" radius={[4, 4, 0, 0]} />
-                  <Line type="monotone" dataKey="baseline" name={t("flights.baseline")} stroke={FLIGHT_AMBER} strokeWidth={2} strokeDasharray="6 3" dot={false} legendType="line" />
-                </ComposedChart>
-              </ResponsiveContainer>
-            </div>
-
-            {/* Capacity % chart */}
-            <div style={{ background: CARD_BG, backdropFilter: GLASS_BLUR, border: GLASS_BORDER, borderRadius: GLASS_RADIUS, padding: 20, marginBottom: 24 }}>
-              <h3 style={{ margin: "0 0 16px", fontSize: 14, fontWeight: 600, color: TEXT }}>{t("flights.capacity")} %</h3>
-              <ResponsiveContainer width="100%" height={200}>
-                <AreaChart data={chartData}>
-                  <defs>
-                    <linearGradient id="gradCap" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor={FLIGHT_AMBER} stopOpacity={0.4} />
-                      <stop offset="95%" stopColor={FLIGHT_AMBER} stopOpacity={0} />
-                    </linearGradient>
-                  </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke={BORDER} vertical={false} />
-                  <XAxis dataKey="label" tick={{ fill: TEXT, fontSize: 10 }} axisLine={false} interval={0} angle={-45} textAnchor="end" height={50} />
-                  <YAxis tick={{ fill: SUBTEXT, fontSize: 10 }} axisLine={false} domain={[0, 110]} tickFormatter={v => `${v}%`} />
-                  <Tooltip content={<CustomTooltip />} formatter={(v) => [`${v}%`, ""]} />
-                  <ReferenceLine x={conflictStartLabel} stroke={FLIGHT_RED} strokeDasharray="4 2" strokeWidth={1.5} />
-                  <Area type="monotone" dataKey="capacity" name={t("flights.capacity")} stroke={FLIGHT_AMBER} fill="url(#gradCap)" strokeWidth={2} dot={{ fill: FLIGHT_AMBER, r: 3 }} />
-                </AreaChart>
-              </ResponsiveContainer>
-            </div>
-
-            {/* Regional comparison bar chart */}
-            <div style={{ background: CARD_BG, backdropFilter: GLASS_BLUR, border: GLASS_BORDER, borderRadius: GLASS_RADIUS, padding: 20, marginBottom: 24 }}>
-              <h3 style={{ margin: "0 0 16px", fontSize: 14, fontWeight: 600, color: TEXT }}>{t("flights.regionalTitle")}</h3>
-              <ResponsiveContainer width="100%" height={250}>
-                <BarChart data={regionalChartData} layout="vertical" barCategoryGap="20%">
-                  <CartesianGrid strokeDasharray="3 3" stroke={BORDER} horizontal={false} />
-                  <XAxis type="number" tick={{ fill: SUBTEXT, fontSize: 10 }} axisLine={false} />
-                  <YAxis type="category" dataKey="region" tick={{ fill: TEXT, fontSize: 11 }} axisLine={false} width={100} />
-                  <Tooltip content={<CustomTooltip />} />
-                  <Legend wrapperStyle={{ fontSize: 11 }} />
-                  <Bar dataKey="baseline" name={t("flights.baseline")} fill={FLIGHT_GREEN} opacity={0.5} radius={[0, 4, 4, 0]} />
-                  <Bar dataKey="current" name={latest ? new Date(latest.date + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "Current"} fill={FLIGHT_BLUE} radius={[0, 4, 4, 0]} />
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
-
-            {/* Regional time series - small multiples */}
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 16, marginBottom: 24 }}>
-              {regionalTimeSeries.filter(r => r.data.some(d => d.value > 0 || d.baseline > 0)).map(r => (
-                <div key={r.key} style={{ background: CARD_BG, backdropFilter: GLASS_BLUR, border: GLASS_BORDER, borderRadius: GLASS_RADIUS, padding: 16 }}>
-                  <h4 style={{ margin: "0 0 12px", fontSize: 13, fontWeight: 600, color: r.color }}>{r.label}</h4>
-                  <ResponsiveContainer width="100%" height={150}>
-                    <ComposedChart data={r.data} barCategoryGap="15%">
-                      <CartesianGrid strokeDasharray="3 3" stroke={BORDER} vertical={false} />
-                      <XAxis dataKey="label" tick={{ fill: TEXT, fontSize: 9 }} axisLine={false} interval={2} />
-                      <YAxis tick={{ fill: SUBTEXT, fontSize: 9 }} axisLine={false} />
-                      <Tooltip content={<CustomTooltip />} />
-                      <Bar dataKey="value" name={t("flights.total")} fill={r.color} radius={[3, 3, 0, 0]} />
-                      <Line type="monotone" dataKey="baseline" name={t("flights.baseline")} stroke={FLIGHT_AMBER} strokeWidth={1.5} strokeDasharray="4 2" dot={false} />
-                    </ComposedChart>
-                  </ResponsiveContainer>
-                </div>
-              ))}
-            </div>
-
-            <div style={{ fontSize: 10, color: "#E8E8ED33", textAlign: "center" }}>{t("flights.source")} / Flightradar24</div>
           </div>
         );
       })()}

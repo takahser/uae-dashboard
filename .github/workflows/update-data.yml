@@ -40,6 +40,10 @@ jobs:
         run: node .github/scripts/parse-attack-data.js
         continue-on-error: true
 
+      - name: Repair flight row sources
+        run: node scripts/repair-flight-sources.mjs
+        continue-on-error: true
+
       - name: Correct yesterday's flight data
         env:
           RAPIDAPI_KEY: ${{ secrets.RAPIDAPI_KEY }}
