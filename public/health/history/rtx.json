@@ -1,5 +1,12 @@
 [
   {
+    "timestamp": "2027-01-01T07:29:33Z",
+    "old_value": "209.3",
+    "new_value": "207.66",
+    "method": "yahoo-finance",
+    "source_url": "https://finance.yahoo.com/quote/RTX"
+  },
+  {
     "timestamp": "2027-01-01T00:08:24Z",
     "old_value": "209.3",
     "new_value": "207.66",
@@ -619,13 +626,6 @@
     "timestamp": "2026-12-04T22:07:16Z",
     "old_value": "205.49",
     "new_value": "206.26",
-    "method": "yahoo-finance",
-    "source_url": "https://finance.yahoo.com/quote/RTX"
-  },
-  {
-    "timestamp": "2026-12-04T14:03:42Z",
-    "old_value": "203.76",
-    "new_value": "205.49",
     "method": "yahoo-finance",
     "source_url": "https://finance.yahoo.com/quote/RTX"
   }
