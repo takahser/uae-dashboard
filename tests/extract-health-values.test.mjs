@@ -54,7 +54,7 @@ test('flights: airport date is the newest usable daily row before today', () => 
     'public/data-flights-dxb.json': flightsFile([
       ROW('2026-04-01'),
       { date: '2026-04-02', total: 2 },                       // no source → excluded
-      ROW('2026-04-03', { provisional: true }),               // provisional → excluded
+      ROW('2026-04-05', { provisional: true }),               // newer but provisional → excluded
       ROW('2999-01-01'),                                      // future → excluded
       ROW('2026-04-03'),                                      // newest usable
     ]),
