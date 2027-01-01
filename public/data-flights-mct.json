@@ -5,10 +5,10 @@
   "statusNote": "Operational with reduced traffic",
   "lastVerified": "2026-03-15",
   "source": "muscatairport.co.om",
-  "todayArrivals": 180,
-  "todayDepartures": 161,
-  "todayTotal": 341,
-  "todayFetched": "2026-12-29T16:08:57.454Z",
+  "todayArrivals": 191,
+  "todayDepartures": 176,
+  "todayTotal": 367,
+  "todayFetched": "2026-12-31T15:54:42.460Z",
   "daily": [
     {
       "date": "2026-02-15",
@@ -746,7 +746,9 @@
       "total": 256,
       "regions": {},
       "flights": [],
-      "cancelled": 2
+      "cancelled": 2,
+      "source": "fr24-schedule",
+      "provisional": true
     },
     {
       "date": "2026-04-01",
@@ -800,7 +802,8 @@
       "regions": {},
       "flights": [],
       "corrected": true,
-      "correctedAt": "2026-04-05T08:14:14.397Z"
+      "correctedAt": "2026-04-05T08:14:14.397Z",
+      "source": "aerodatabox"
     },
     {
       "date": "2026-04-05",
@@ -810,7 +813,8 @@
       "regions": {},
       "flights": [],
       "corrected": true,
-      "correctedAt": "2026-04-06T08:34:17.290Z"
+      "correctedAt": "2026-04-06T08:34:17.290Z",
+      "source": "aerodatabox"
     },
     {
       "date": "2026-04-06",
@@ -820,7 +824,8 @@
       "regions": {},
       "flights": [],
       "corrected": true,
-      "correctedAt": "2026-04-07T08:25:37.596Z"
+      "correctedAt": "2026-04-07T08:25:37.596Z",
+      "source": "aerodatabox"
     },
     {
       "date": "2026-04-07",
@@ -830,7 +835,8 @@
       "regions": {},
       "flights": [],
       "corrected": true,
-      "correctedAt": "2026-04-08T08:24:03.162Z"
+      "correctedAt": "2026-04-08T08:24:03.162Z",
+      "source": "aerodatabox"
     },
     {
       "date": "2026-04-08",
@@ -840,7 +846,8 @@
       "regions": {},
       "flights": [],
       "corrected": true,
-      "correctedAt": "2026-04-09T08:30:33.895Z"
+      "correctedAt": "2026-04-09T08:30:33.895Z",
+      "source": "aerodatabox"
     },
     {
       "date": "2026-04-09",
@@ -850,7 +857,8 @@
       "regions": {},
       "flights": [],
       "corrected": true,
-      "correctedAt": "2026-04-10T08:30:22.187Z"
+      "correctedAt": "2026-04-10T08:30:22.187Z",
+      "source": "aerodatabox"
     },
     {
       "date": "2026-04-10",
@@ -860,7 +868,8 @@
       "regions": {},
       "flights": [],
       "corrected": true,
-      "correctedAt": "2026-04-11T08:11:43.892Z"
+      "correctedAt": "2026-04-11T08:11:43.892Z",
+      "source": "aerodatabox"
     },
     {
       "date": "2026-04-11",
@@ -870,22 +879,16 @@
       "regions": {},
       "flights": [],
       "corrected": true,
-      "correctedAt": "2026-04-12T08:16:41.956Z"
+      "correctedAt": "2026-04-12T08:16:41.956Z",
+      "source": "aerodatabox"
     },
     {
       "date": "2026-04-12",
       "departures": 49,
       "arrivals": 50,
       "total": 99,
-      "regions": {
-        "Africa": 8,
-        "South Asia": 60,
-        "Asia-Pacific": 6,
-        "Middle East": 68,
-        "Unknown": 23,
-        "Europe": 16
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-04-13T08:41:21.636Z"
     },
@@ -894,15 +897,8 @@
       "departures": 48,
       "arrivals": 46,
       "total": 94,
-      "regions": {
-        "Unknown": 23,
-        "Middle East": 53,
-        "South Asia": 63,
-        "Asia-Pacific": 7,
-        "Africa": 5,
-        "Europe": 18
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-04-14T08:33:02.672Z"
     },
@@ -911,15 +907,8 @@
       "departures": 45,
       "arrivals": 48,
       "total": 93,
-      "regions": {
-        "South Asia": 58,
-        "Middle East": 56,
-        "Asia-Pacific": 7,
-        "Unknown": 27,
-        "Europe": 11,
-        "Africa": 8
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-04-15T08:33:26.230Z"
     },
@@ -928,15 +917,8 @@
       "departures": 89,
       "arrivals": 72,
       "total": 161,
-      "regions": {
-        "South Asia": 61,
-        "Unknown": 24,
-        "Middle East": 51,
-        "Asia-Pacific": 7,
-        "Africa": 11,
-        "Europe": 12
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-04-16T08:33:09.334Z"
     },
@@ -945,15 +927,8 @@
       "departures": 57,
       "arrivals": 53,
       "total": 110,
-      "regions": {
-        "Middle East": 64,
-        "South Asia": 64,
-        "Unknown": 24,
-        "Asia-Pacific": 7,
-        "Europe": 15,
-        "Africa": 10
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-04-17T08:32:51.618Z"
     },
@@ -962,15 +937,8 @@
       "departures": 50,
       "arrivals": 50,
       "total": 100,
-      "regions": {
-        "South Asia": 64,
-        "Unknown": 24,
-        "Middle East": 53,
-        "Asia-Pacific": 5,
-        "Africa": 11,
-        "Europe": 18
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-04-18T08:13:37.579Z"
     },
@@ -979,15 +947,8 @@
       "departures": 54,
       "arrivals": 50,
       "total": 104,
-      "regions": {
-        "South Asia": 57,
-        "Unknown": 24,
-        "Middle East": 71,
-        "Asia-Pacific": 6,
-        "Europe": 15,
-        "Africa": 7
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-04-19T08:19:49.882Z"
     },
@@ -996,15 +957,8 @@
       "departures": 53,
       "arrivals": 52,
       "total": 105,
-      "regions": {
-        "Unknown": 28,
-        "Middle East": 60,
-        "South Asia": 62,
-        "Asia-Pacific": 7,
-        "Europe": 15,
-        "Africa": 6
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-04-20T08:44:35.755Z"
     },
@@ -1013,15 +967,8 @@
       "departures": 48,
       "arrivals": 50,
       "total": 98,
-      "regions": {
-        "Unknown": 27,
-        "South Asia": 67,
-        "Middle East": 63,
-        "Asia-Pacific": 7,
-        "Africa": 5,
-        "Europe": 18
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-04-21T08:35:57.245Z"
     },
@@ -1030,15 +977,8 @@
       "departures": 50,
       "arrivals": 48,
       "total": 98,
-      "regions": {
-        "Middle East": 57,
-        "Unknown": 28,
-        "South Asia": 56,
-        "Asia-Pacific": 5,
-        "Europe": 11,
-        "Africa": 5
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-04-22T08:34:02.547Z"
     },
@@ -1047,15 +987,8 @@
       "departures": 55,
       "arrivals": 55,
       "total": 110,
-      "regions": {
-        "South Asia": 60,
-        "Unknown": 32,
-        "Middle East": 50,
-        "Asia-Pacific": 6,
-        "Africa": 8,
-        "Europe": 11
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-04-23T08:35:23.551Z"
     },
@@ -1064,15 +997,8 @@
       "departures": 59,
       "arrivals": 58,
       "total": 117,
-      "regions": {
-        "South Asia": 60,
-        "Unknown": 30,
-        "Middle East": 66,
-        "Asia-Pacific": 6,
-        "Europe": 11,
-        "Africa": 10
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-04-24T08:40:11.761Z"
     },
@@ -1081,15 +1007,8 @@
       "departures": 52,
       "arrivals": 53,
       "total": 105,
-      "regions": {
-        "South Asia": 66,
-        "Unknown": 37,
-        "Middle East": 56,
-        "Asia-Pacific": 5,
-        "Africa": 9,
-        "Europe": 17
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-04-25T08:19:10.341Z"
     },
@@ -1098,15 +1017,8 @@
       "departures": 60,
       "arrivals": 56,
       "total": 116,
-      "regions": {
-        "South Asia": 59,
-        "Unknown": 24,
-        "Middle East": 72,
-        "Asia-Pacific": 6,
-        "Europe": 15,
-        "Africa": 7
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-04-26T08:26:20.562Z"
     },
@@ -1115,15 +1027,8 @@
       "departures": 55,
       "arrivals": 53,
       "total": 108,
-      "regions": {
-        "South Asia": 61,
-        "Unknown": 32,
-        "Asia-Pacific": 7,
-        "Middle East": 60,
-        "Europe": 15,
-        "Africa": 6
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-04-27T08:50:20.661Z"
     },
@@ -1132,15 +1037,8 @@
       "departures": 52,
       "arrivals": 51,
       "total": 103,
-      "regions": {
-        "South Asia": 64,
-        "Unknown": 30,
-        "Middle East": 62,
-        "Asia-Pacific": 5,
-        "Europe": 18,
-        "Africa": 5
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-04-28T08:48:45.934Z"
     },
@@ -1149,15 +1047,8 @@
       "departures": 48,
       "arrivals": 46,
       "total": 94,
-      "regions": {
-        "Unknown": 29,
-        "South Asia": 57,
-        "Middle East": 58,
-        "Asia-Pacific": 6,
-        "Europe": 11,
-        "Africa": 5
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-04-29T08:45:31.205Z"
     },
@@ -1166,15 +1057,8 @@
       "departures": 54,
       "arrivals": 55,
       "total": 109,
-      "regions": {
-        "South Asia": 64,
-        "Unknown": 37,
-        "Middle East": 59,
-        "Asia-Pacific": 6,
-        "Africa": 10,
-        "Europe": 11
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-04-30T08:45:54.234Z"
     },
@@ -1183,15 +1067,8 @@
       "departures": 58,
       "arrivals": 54,
       "total": 112,
-      "regions": {
-        "Unknown": 32,
-        "South Asia": 59,
-        "Middle East": 67,
-        "Asia-Pacific": 5,
-        "Europe": 11,
-        "Africa": 10
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-05-01T08:38:37.628Z"
     },
@@ -1200,15 +1077,8 @@
       "departures": 56,
       "arrivals": 58,
       "total": 114,
-      "regions": {
-        "South Asia": 66,
-        "Unknown": 37,
-        "Middle East": 75,
-        "Asia-Pacific": 5,
-        "Africa": 11,
-        "Europe": 16
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-05-02T08:30:01.991Z"
     },
@@ -1217,15 +1087,8 @@
       "departures": 61,
       "arrivals": 56,
       "total": 117,
-      "regions": {
-        "South Asia": 65,
-        "Unknown": 24,
-        "Middle East": 79,
-        "Asia-Pacific": 6,
-        "Europe": 13,
-        "Africa": 7
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-05-03T08:33:59.540Z"
     },
@@ -1234,15 +1097,8 @@
       "departures": 52,
       "arrivals": 54,
       "total": 106,
-      "regions": {
-        "Unknown": 40,
-        "South Asia": 64,
-        "Middle East": 66,
-        "Asia-Pacific": 9,
-        "Europe": 13,
-        "Africa": 6
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-05-04T08:49:22.846Z"
     },
@@ -1251,15 +1107,8 @@
       "departures": 52,
       "arrivals": 49,
       "total": 101,
-      "regions": {
-        "Unknown": 28,
-        "South Asia": 66,
-        "Middle East": 65,
-        "Asia-Pacific": 4,
-        "Africa": 7,
-        "Europe": 14
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-05-05T08:44:03.202Z"
     },
@@ -1268,15 +1117,8 @@
       "departures": 50,
       "arrivals": 51,
       "total": 101,
-      "regions": {
-        "Unknown": 37,
-        "South Asia": 62,
-        "Middle East": 71,
-        "Asia-Pacific": 3,
-        "Europe": 8,
-        "Africa": 5
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-05-06T08:49:12.392Z"
     },
@@ -1285,15 +1127,8 @@
       "departures": 52,
       "arrivals": 52,
       "total": 104,
-      "regions": {
-        "South Asia": 66,
-        "Unknown": 36,
-        "Middle East": 66,
-        "Asia-Pacific": 8,
-        "Africa": 11,
-        "Europe": 9
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-05-07T08:53:38.687Z"
     },
@@ -1302,15 +1137,8 @@
       "departures": 57,
       "arrivals": 57,
       "total": 114,
-      "regions": {
-        "Unknown": 33,
-        "South Asia": 59,
-        "Middle East": 80,
-        "Asia-Pacific": 6,
-        "Europe": 8,
-        "Africa": 11
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-05-08T08:33:56.450Z"
     },
@@ -1319,15 +1147,8 @@
       "departures": 50,
       "arrivals": 55,
       "total": 105,
-      "regions": {
-        "South Asia": 65,
-        "Unknown": 38,
-        "Middle East": 68,
-        "Asia-Pacific": 6,
-        "Africa": 11,
-        "Europe": 13
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-05-09T08:32:32.112Z"
     },
@@ -1336,15 +1157,8 @@
       "departures": 54,
       "arrivals": 52,
       "total": 106,
-      "regions": {
-        "Unknown": 28,
-        "South Asia": 64,
-        "Middle East": 71,
-        "Asia-Pacific": 4,
-        "Europe": 11,
-        "Africa": 3
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-05-10T08:37:00.838Z"
     },
@@ -1353,15 +1167,8 @@
       "departures": 50,
       "arrivals": 52,
       "total": 102,
-      "regions": {
-        "Unknown": 41,
-        "South Asia": 58,
-        "Middle East": 62,
-        "Asia-Pacific": 7,
-        "Europe": 12,
-        "Africa": 6
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-05-11T09:06:28.513Z"
     },
@@ -1370,15 +1177,8 @@
       "departures": 48,
       "arrivals": 51,
       "total": 99,
-      "regions": {
-        "South Asia": 62,
-        "Middle East": 64,
-        "Asia-Pacific": 6,
-        "Africa": 7,
-        "Unknown": 26,
-        "Europe": 13
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-05-12T08:57:13.729Z"
     },
@@ -1387,15 +1187,8 @@
       "departures": 48,
       "arrivals": 53,
       "total": 101,
-      "regions": {
-        "Unknown": 33,
-        "South Asia": 59,
-        "Middle East": 70,
-        "Asia-Pacific": 5,
-        "Europe": 8,
-        "Africa": 3
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-05-13T08:59:08.826Z"
     },
@@ -1404,15 +1197,8 @@
       "departures": 55,
       "arrivals": 56,
       "total": 111,
-      "regions": {
-        "South Asia": 64,
-        "Unknown": 37,
-        "Middle East": 69,
-        "Asia-Pacific": 8,
-        "Africa": 11,
-        "Europe": 9
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-05-14T08:55:07.650Z"
     },
@@ -1421,15 +1207,8 @@
       "departures": 57,
       "arrivals": 61,
       "total": 118,
-      "regions": {
-        "Unknown": 33,
-        "South Asia": 64,
-        "Middle East": 82,
-        "Asia-Pacific": 6,
-        "Europe": 8,
-        "Africa": 11
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-05-15T09:01:43.574Z"
     },
@@ -1438,15 +1217,8 @@
       "departures": 49,
       "arrivals": 54,
       "total": 103,
-      "regions": {
-        "Middle East": 70,
-        "Asia-Pacific": 4,
-        "Africa": 11,
-        "South Asia": 68,
-        "Unknown": 33,
-        "Europe": 13
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-05-16T08:34:12.634Z"
     },
@@ -1455,15 +1227,8 @@
       "departures": 58,
       "arrivals": 54,
       "total": 112,
-      "regions": {
-        "South Asia": 68,
-        "Unknown": 28,
-        "Middle East": 75,
-        "Asia-Pacific": 6,
-        "Europe": 9,
-        "Africa": 7
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-05-17T08:42:35.407Z"
     },
@@ -1472,15 +1237,8 @@
       "departures": 50,
       "arrivals": 54,
       "total": 104,
-      "regions": {
-        "Unknown": 41,
-        "South Asia": 61,
-        "Middle East": 68,
-        "Asia-Pacific": 8,
-        "Europe": 12,
-        "Africa": 6
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-05-18T09:08:37.739Z"
     },
@@ -1489,15 +1247,8 @@
       "departures": 50,
       "arrivals": 47,
       "total": 97,
-      "regions": {
-        "Middle East": 68,
-        "Asia-Pacific": 6,
-        "Africa": 11,
-        "South Asia": 65,
-        "Unknown": 37,
-        "Europe": 13
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-05-19T09:07:11.341Z"
     },
@@ -1506,15 +1257,8 @@
       "departures": 48,
       "arrivals": 51,
       "total": 99,
-      "regions": {
-        "Middle East": 68,
-        "Asia-Pacific": 6,
-        "Africa": 11,
-        "South Asia": 65,
-        "Unknown": 37,
-        "Europe": 13
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-05-20T09:05:23.978Z"
     },
@@ -1526,22 +1270,16 @@
       "regions": {},
       "flights": [],
       "corrected": true,
-      "correctedAt": "2026-05-21T09:06:13.265Z"
+      "correctedAt": "2026-05-21T09:06:13.265Z",
+      "source": "aerodatabox"
     },
     {
       "date": "2026-05-21",
       "departures": 58,
       "arrivals": 63,
       "total": 121,
-      "regions": {
-        "South Asia": 66,
-        "Middle East": 88,
-        "Asia-Pacific": 7,
-        "Unknown": 37,
-        "Europe": 10,
-        "Africa": 11
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-05-22T09:04:46.078Z"
     },
@@ -1550,15 +1288,8 @@
       "departures": 53,
       "arrivals": 52,
       "total": 105,
-      "regions": {
-        "Middle East": 62,
-        "Asia-Pacific": 5,
-        "Africa": 12,
-        "South Asia": 73,
-        "Unknown": 38,
-        "Europe": 16
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-05-23T08:41:17.065Z"
     },
@@ -1567,15 +1298,8 @@
       "departures": 57,
       "arrivals": 56,
       "total": 113,
-      "regions": {
-        "South Asia": 68,
-        "Unknown": 32,
-        "Middle East": 65,
-        "Asia-Pacific": 6,
-        "Europe": 16,
-        "Africa": 6
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-05-24T08:50:45.461Z"
     },
@@ -1584,15 +1308,8 @@
       "departures": 54,
       "arrivals": 56,
       "total": 110,
-      "regions": {
-        "Unknown": 40,
-        "South Asia": 70,
-        "Middle East": 60,
-        "Asia-Pacific": 7,
-        "Europe": 15,
-        "Africa": 8
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-05-25T09:19:19.305Z"
     },
@@ -1601,15 +1318,8 @@
       "departures": 48,
       "arrivals": 49,
       "total": 97,
-      "regions": {
-        "Middle East": 60,
-        "Asia-Pacific": 7,
-        "South Asia": 70,
-        "Unknown": 40,
-        "Europe": 15,
-        "Africa": 8
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-05-26T09:07:35.899Z"
     },
@@ -1618,15 +1328,8 @@
       "departures": 51,
       "arrivals": 52,
       "total": 103,
-      "regions": {
-        "Middle East": 60,
-        "Asia-Pacific": 7,
-        "South Asia": 70,
-        "Unknown": 40,
-        "Europe": 15,
-        "Africa": 8
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-05-27T09:06:58.473Z"
     },
@@ -1635,15 +1338,8 @@
       "departures": 49,
       "arrivals": 46,
       "total": 95,
-      "regions": {
-        "Middle East": 60,
-        "Asia-Pacific": 7,
-        "South Asia": 70,
-        "Unknown": 40,
-        "Europe": 15,
-        "Africa": 8
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-05-28T09:12:22.602Z"
     },
@@ -1652,15 +1348,8 @@
       "departures": 46,
       "arrivals": 45,
       "total": 91,
-      "regions": {
-        "Middle East": 60,
-        "Asia-Pacific": 7,
-        "South Asia": 70,
-        "Unknown": 40,
-        "Europe": 15,
-        "Africa": 8
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-05-29T09:07:57.331Z"
     },
@@ -1669,15 +1358,8 @@
       "departures": 54,
       "arrivals": 49,
       "total": 103,
-      "regions": {
-        "Middle East": 60,
-        "Asia-Pacific": 7,
-        "South Asia": 70,
-        "Unknown": 40,
-        "Europe": 15,
-        "Africa": 8
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-05-30T08:48:03.747Z"
     },
@@ -1686,15 +1368,8 @@
       "departures": 64,
       "arrivals": 70,
       "total": 134,
-      "regions": {
-        "Unknown": 40,
-        "South Asia": 70,
-        "Middle East": 60,
-        "Asia-Pacific": 7,
-        "Europe": 15,
-        "Africa": 8
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-05-31T09:01:59.671Z"
     },
@@ -1703,23 +1378,16 @@
       "departures": 56,
       "arrivals": 62,
       "total": 118,
-      "regions": {
-        "Middle East": 60,
-        "Asia-Pacific": 7,
-        "South Asia": 70,
-        "Unknown": 40,
-        "Europe": 15,
-        "Africa": 8
-      },
-      "source": "muscatairport.co.om",
+      "regions": {},
+      "source": "aerodatabox",
       "corrected": true,
       "correctedAt": "2026-06-01T09:48:43.995Z"
     },
     {
       "date": "2026-06-01",
-      "departures": 148,
-      "arrivals": 149,
-      "total": 297,
+      "departures": null,
+      "arrivals": null,
+      "total": 200,
       "regions": {
         "Middle East": 60,
         "Asia-Pacific": 7,
@@ -1732,9 +1400,9 @@
     },
     {
       "date": "2026-06-02",
-      "departures": 150,
-      "arrivals": 154,
-      "total": 304,
+      "departures": null,
+      "arrivals": null,
+      "total": 200,
       "regions": {
         "Middle East": 60,
         "Asia-Pacific": 7,
@@ -1747,9 +1415,9 @@
     },
     {
       "date": "2026-06-03",
-      "departures": 164,
-      "arrivals": 156,
-      "total": 320,
+      "departures": null,
+      "arrivals": null,
+      "total": 200,
       "regions": {
         "Middle East": 60,
         "Asia-Pacific": 7,
@@ -1762,9 +1430,9 @@
     },
     {
       "date": "2026-06-04",
-      "departures": 167,
-      "arrivals": 168,
-      "total": 335,
+      "departures": null,
+      "arrivals": null,
+      "total": 200,
       "regions": {
         "Middle East": 60,
         "Asia-Pacific": 7,
@@ -1777,9 +1445,9 @@
     },
     {
       "date": "2026-06-05",
-      "departures": 165,
-      "arrivals": 160,
-      "total": 325,
+      "departures": null,
+      "arrivals": null,
+      "total": 200,
       "regions": {
         "Middle East": 60,
         "Asia-Pacific": 7,
@@ -1792,9 +1460,9 @@
     },
     {
       "date": "2026-06-06",
-      "departures": 164,
-      "arrivals": 164,
-      "total": 328,
+      "departures": null,
+      "arrivals": null,
+      "total": 200,
       "regions": {
         "Unknown": 40,
         "South Asia": 70,
@@ -1807,9 +1475,9 @@
     },
     {
       "date": "2026-06-07",
-      "departures": 154,
-      "arrivals": 160,
-      "total": 314,
+      "departures": null,
+      "arrivals": null,
+      "total": 204,
       "regions": {
         "Middle East": 76,
         "Asia-Pacific": 8,
@@ -1822,9 +1490,9 @@
     },
     {
       "date": "2026-06-08",
-      "departures": 149,
-      "arrivals": 151,
-      "total": 300,
+      "departures": null,
+      "arrivals": null,
+      "total": 188,
       "regions": {
         "South Asia": 67,
         "Middle East": 69,
@@ -1837,9 +1505,9 @@
     },
     {
       "date": "2026-06-09",
-      "departures": 150,
-      "arrivals": 155,
-      "total": 305,
+      "departures": null,
+      "arrivals": null,
+      "total": 197,
       "regions": {
         "South Asia": 65,
         "Middle East": 73,
@@ -1852,9 +1520,9 @@
     },
     {
       "date": "2026-06-10",
-      "departures": 160,
-      "arrivals": 154,
-      "total": 314,
+      "departures": null,
+      "arrivals": null,
+      "total": 200,
       "regions": {
         "Asia-Pacific": 9,
         "Middle East": 68,
@@ -1867,9 +1535,9 @@
     },
     {
       "date": "2026-06-11",
-      "departures": 156,
-      "arrivals": 158,
-      "total": 314,
+      "departures": null,
+      "arrivals": null,
+      "total": 202,
       "regions": {
         "South Asia": 63,
         "Middle East": 75,
@@ -1882,9 +1550,9 @@
     },
     {
       "date": "2026-06-12",
-      "departures": 160,
-      "arrivals": 153,
-      "total": 313,
+      "departures": null,
+      "arrivals": null,
+      "total": 18,
       "regions": {
         "South Asia": 9,
         "Europe": 4,
@@ -1895,9 +1563,9 @@
     },
     {
       "date": "2026-06-13",
-      "departures": 162,
-      "arrivals": 168,
-      "total": 330,
+      "departures": null,
+      "arrivals": null,
+      "total": 215,
       "regions": {
         "Unknown": 38,
         "South Asia": 70,
@@ -1910,9 +1578,9 @@
     },
     {
       "date": "2026-06-14",
-      "departures": 153,
-      "arrivals": 157,
-      "total": 310,
+      "departures": null,
+      "arrivals": null,
+      "total": 197,
       "regions": {
         "Middle East": 75,
         "Asia-Pacific": 8,
@@ -1925,9 +1593,9 @@
     },
     {
       "date": "2026-06-15",
-      "departures": 150,
-      "arrivals": 159,
-      "total": 309,
+      "departures": null,
+      "arrivals": null,
+      "total": 197,
       "regions": {
         "Middle East": 69,
         "Africa": 7,
@@ -1940,9 +1608,9 @@
     },
     {
       "date": "2026-06-16",
-      "departures": 156,
-      "arrivals": 162,
-      "total": 318,
+      "departures": null,
+      "arrivals": null,
+      "total": 207,
       "regions": {
         "Middle East": 73,
         "South Asia": 65,
@@ -1955,9 +1623,9 @@
     },
     {
       "date": "2026-06-17",
-      "departures": 163,
-      "arrivals": 160,
-      "total": 323,
+      "departures": null,
+      "arrivals": null,
+      "total": 203,
       "regions": {
         "Middle East": 70,
         "Asia-Pacific": 9,
@@ -1970,9 +1638,9 @@
     },
     {
       "date": "2026-06-18",
-      "departures": 170,
-      "arrivals": 168,
-      "total": 338,
+      "departures": null,
+      "arrivals": null,
+      "total": 209,
       "regions": {
         "Middle East": 83,
         "South Asia": 62,
@@ -1985,9 +1653,9 @@
     },
     {
       "date": "2026-06-19",
-      "departures": 169,
-      "arrivals": 162,
-      "total": 331,
+      "departures": null,
+      "arrivals": null,
+      "total": 210,
       "regions": {
         "Middle East": 72,
         "Unknown": 34,
@@ -2000,9 +1668,9 @@
     },
     {
       "date": "2026-06-20",
-      "departures": 167,
-      "arrivals": 171,
-      "total": 338,
+      "departures": null,
+      "arrivals": null,
+      "total": 225,
       "regions": {
         "Middle East": 85,
         "Asia-Pacific": 6,
@@ -2015,9 +1683,9 @@
     },
     {
       "date": "2026-06-21",
-      "departures": 159,
-      "arrivals": 163,
-      "total": 322,
+      "departures": null,
+      "arrivals": null,
+      "total": 207,
       "regions": {
         "Middle East": 78,
         "Asia-Pacific": 8,
@@ -2030,9 +1698,9 @@
     },
     {
       "date": "2026-06-22",
-      "departures": 158,
-      "arrivals": 168,
-      "total": 326,
+      "departures": null,
+      "arrivals": null,
+      "total": 205,
       "regions": {
         "South Asia": 65,
         "Africa": 7,
@@ -2045,9 +1713,9 @@
     },
     {
       "date": "2026-06-23",
-      "departures": 167,
-      "arrivals": 173,
-      "total": 340,
+      "departures": null,
+      "arrivals": null,
+      "total": 210,
       "regions": {
         "South Asia": 63,
         "Middle East": 77,
@@ -2060,9 +1728,9 @@
     },
     {
       "date": "2026-06-24",
-      "departures": 177,
-      "arrivals": 175,
-      "total": 352,
+      "departures": null,
+      "arrivals": null,
+      "total": 217,
       "regions": {
         "Asia-Pacific": 9,
         "Middle East": 78,
@@ -2075,9 +1743,9 @@
     },
     {
       "date": "2026-06-25",
-      "departures": 180,
-      "arrivals": 182,
-      "total": 362,
+      "departures": null,
+      "arrivals": null,
+      "total": 224,
       "regions": {
         "Asia-Pacific": 7,
         "South Asia": 64,
@@ -2090,9 +1758,9 @@
     },
     {
       "date": "2026-06-26",
-      "departures": 181,
-      "arrivals": 174,
-      "total": 355,
+      "departures": null,
+      "arrivals": null,
+      "total": 220,
       "regions": {
         "Middle East": 77,
         "Asia-Pacific": 7,
@@ -2105,9 +1773,9 @@
     },
     {
       "date": "2026-06-27",
-      "departures": 170,
-      "arrivals": 173,
-      "total": 343,
+      "departures": null,
+      "arrivals": null,
+      "total": 228,
       "regions": {
         "South Asia": 68,
         "Unknown": 44,
@@ -2120,9 +1788,9 @@
     },
     {
       "date": "2026-06-28",
-      "departures": 165,
-      "arrivals": 165,
-      "total": 330,
+      "departures": null,
+      "arrivals": null,
+      "total": 161,
       "regions": {
         "Asia-Pacific": 9,
         "Middle East": 56,
@@ -2135,9 +1803,9 @@
     },
     {
       "date": "2026-06-29",
-      "departures": 169,
-      "arrivals": 172,
-      "total": 341,
+      "departures": null,
+      "arrivals": null,
+      "total": 212,
       "regions": {
         "South Asia": 64,
         "Unknown": 38,
@@ -2150,9 +1818,9 @@
     },
     {
       "date": "2026-06-30",
-      "departures": 177,
-      "arrivals": 179,
-      "total": 356,
+      "departures": null,
+      "arrivals": null,
+      "total": 230,
       "regions": {
         "South Asia": 69,
         "Asia-Pacific": 7,
@@ -2165,9 +1833,9 @@
     },
     {
       "date": "2026-07-01",
-      "departures": 195,
-      "arrivals": 189,
-      "total": 384,
+      "departures": null,
+      "arrivals": null,
+      "total": 230,
       "regions": {
         "South Asia": 66,
         "Middle East": 81,
@@ -2180,9 +1848,9 @@
     },
     {
       "date": "2026-07-02",
-      "departures": 200,
-      "arrivals": 198,
-      "total": 398,
+      "departures": null,
+      "arrivals": null,
+      "total": 242,
       "regions": {
         "South Asia": 71,
         "Middle East": 94,
@@ -2195,9 +1863,9 @@
     },
     {
       "date": "2026-07-03",
-      "departures": 181,
-      "arrivals": 183,
-      "total": 364,
+      "departures": null,
+      "arrivals": null,
+      "total": 254,
       "regions": {
         "Africa": 14,
         "Middle East": 87,
@@ -2210,9 +1878,9 @@
     },
     {
       "date": "2026-07-04",
-      "departures": 178,
-      "arrivals": 185,
-      "total": 363,
+      "departures": null,
+      "arrivals": null,
+      "total": 232,
       "regions": {
         "South Asia": 63,
         "Middle East": 90,
@@ -2225,9 +1893,9 @@
     },
     {
       "date": "2026-07-05",
-      "departures": 174,
-      "arrivals": 180,
-      "total": 354,
+      "departures": null,
+      "arrivals": null,
+      "total": 236,
       "regions": {
         "Unknown": 49,
         "South Asia": 68,
@@ -2240,9 +1908,9 @@
     },
     {
       "date": "2026-07-06",
-      "departures": 181,
-      "arrivals": 184,
-      "total": 365,
+      "departures": null,
+      "arrivals": null,
+      "total": 219,
       "regions": {
         "South Asia": 68,
         "Unknown": 39,
@@ -2255,9 +1923,9 @@
     },
     {
       "date": "2026-07-07",
-      "departures": 175,
-      "arrivals": 183,
-      "total": 358,
+      "departures": null,
+      "arrivals": null,
+      "total": 237,
       "regions": {
         "South Asia": 70,
         "Unknown": 50,
@@ -2270,9 +1938,9 @@
     },
     {
       "date": "2026-07-08",
-      "departures": 190,
-      "arrivals": 186,
-      "total": 376,
+      "departures": null,
+      "arrivals": null,
+      "total": 236,
       "regions": {
         "Middle East": 84,
         "Africa": 13,
@@ -2285,9 +1953,9 @@
     },
     {
       "date": "2026-07-09",
-      "departures": 188,
-      "arrivals": 191,
-      "total": 379,
+      "departures": null,
+      "arrivals": null,
+      "total": 240,
       "regions": {
         "Middle East": 99,
         "South Asia": 70,
@@ -2300,9 +1968,9 @@
     },
     {
       "date": "2026-07-10",
-      "departures": 178,
-      "arrivals": 181,
-      "total": 359,
+      "departures": null,
+      "arrivals": null,
+      "total": 248,
       "regions": {
         "Middle East": 86,
         "Unknown": 50,
@@ -2315,9 +1983,9 @@
     },
     {
       "date": "2026-07-11",
-      "departures": 184,
-      "arrivals": 187,
-      "total": 371,
+      "departures": null,
+      "arrivals": null,
+      "total": 231,
       "regions": {
         "Europe": 14,
         "South Asia": 63,
@@ -2330,9 +1998,9 @@
     },
     {
       "date": "2026-07-12",
-      "departures": 185,
-      "arrivals": 186,
-      "total": 371,
+      "departures": null,
+      "arrivals": null,
+      "total": 164,
       "regions": {
         "Middle East": 56,
         "Asia-Pacific": 8,
@@ -2345,9 +2013,9 @@
     },
     {
       "date": "2026-07-13",
-      "departures": 184,
-      "arrivals": 193,
-      "total": 377,
+      "departures": null,
+      "arrivals": null,
+      "total": 243,
       "regions": {
         "Middle East": 97,
         "Africa": 10,
@@ -2360,9 +2028,9 @@
     },
     {
       "date": "2026-07-14",
-      "departures": 191,
-      "arrivals": 199,
-      "total": 390,
+      "departures": null,
+      "arrivals": null,
+      "total": 207,
       "regions": {
         "Middle East": 80,
         "South Asia": 55,
@@ -2375,9 +2043,9 @@
     },
     {
       "date": "2026-07-15",
-      "departures": 209,
-      "arrivals": 201,
-      "total": 410,
+      "departures": null,
+      "arrivals": null,
+      "total": 246,
       "regions": {
         "Middle East": 98,
         "Asia-Pacific": 10,
@@ -2394,13 +2062,15 @@
       "arrivals": 211,
       "total": 421,
       "regions": {},
-      "flights": []
+      "flights": [],
+      "source": "fr24-schedule",
+      "provisional": true
     },
     {
       "date": "2026-07-17",
-      "departures": 200,
-      "arrivals": 202,
-      "total": 402,
+      "departures": null,
+      "arrivals": null,
+      "total": 262,
       "regions": {
         "Unknown": 46,
         "Middle East": 102,
@@ -2413,9 +2083,9 @@
     },
     {
       "date": "2026-07-18",
-      "departures": 198,
-      "arrivals": 202,
-      "total": 400,
+      "departures": null,
+      "arrivals": null,
+      "total": 245,
       "regions": {
         "Middle East": 109,
         "South Asia": 64,
@@ -2428,9 +2098,9 @@
     },
     {
       "date": "2026-07-19",
-      "departures": 196,
-      "arrivals": 197,
-      "total": 393,
+      "departures": null,
+      "arrivals": null,
+      "total": 248,
       "regions": {
         "Middle East": 94,
         "Asia-Pacific": 12,
@@ -2443,9 +2113,9 @@
     },
     {
       "date": "2026-07-20",
-      "departures": 190,
-      "arrivals": 199,
-      "total": 389,
+      "departures": null,
+      "arrivals": null,
+      "total": 248,
       "regions": {
         "Middle East": 99,
         "South Asia": 70,
@@ -2458,9 +2128,9 @@
     },
     {
       "date": "2026-07-21",
-      "departures": 195,
-      "arrivals": 206,
-      "total": 401,
+      "departures": null,
+      "arrivals": null,
+      "total": 261,
       "regions": {
         "Middle East": 106,
         "South Asia": 72,
@@ -2473,9 +2143,9 @@
     },
     {
       "date": "2026-07-22",
-      "departures": 211,
-      "arrivals": 210,
-      "total": 421,
+      "departures": null,
+      "arrivals": null,
+      "total": 257,
       "regions": {
         "Middle East": 108,
         "South Asia": 69,
@@ -2488,9 +2158,9 @@
     },
     {
       "date": "2026-07-23",
-      "departures": 213,
-      "arrivals": 215,
-      "total": 428,
+      "departures": null,
+      "arrivals": null,
+      "total": 255,
       "regions": {
         "South Asia": 73,
         "Middle East": 108,
@@ -2503,9 +2173,9 @@
     },
     {
       "date": "2026-07-24",
-      "departures": 210,
-      "arrivals": 209,
-      "total": 419,
+      "departures": null,
+      "arrivals": null,
+      "total": 261,
       "regions": {
         "South Asia": 76,
         "Middle East": 100,
@@ -2518,9 +2188,9 @@
     },
     {
       "date": "2026-07-25",
-      "departures": 211,
-      "arrivals": 211,
-      "total": 422,
+      "departures": null,
+      "arrivals": null,
+      "total": 254,
       "regions": {
         "Middle East": 113,
         "South Asia": 65,
@@ -2533,9 +2203,9 @@
     },
     {
       "date": "2026-07-26",
-      "departures": 202,
-      "arrivals": 206,
-      "total": 408,
+      "departures": null,
+      "arrivals": null,
+      "total": 262,
       "regions": {
         "Middle East": 107,
         "Asia-Pacific": 12,
@@ -2548,9 +2218,9 @@
     },
     {
       "date": "2026-07-27",
-      "departures": 198,
-      "arrivals": 203,
-      "total": 401,
+      "departures": null,
+      "arrivals": null,
+      "total": 254,
       "regions": {
         "Unknown": 47,
         "South Asia": 68,
@@ -2563,9 +2233,9 @@
     },
     {
       "date": "2026-07-28",
-      "departures": 203,
-      "arrivals": 208,
-      "total": 411,
+      "departures": null,
+      "arrivals": null,
+      "total": 261,
       "regions": {
         "Middle East": 108,
         "South Asia": 70,
@@ -2578,9 +2248,9 @@
     },
     {
       "date": "2026-07-29",
-      "departures": 210,
-      "arrivals": 211,
-      "total": 421,
+      "departures": null,
+      "arrivals": null,
+      "total": 264,
       "regions": {
         "Middle East": 106,
         "Africa": 15,
@@ -2593,9 +2263,9 @@
     },
     {
       "date": "2026-07-30",
-      "departures": 212,
-      "arrivals": 218,
-      "total": 430,
+      "departures": null,
+      "arrivals": null,
+      "total": 262,
       "regions": {
         "Middle East": 110,
         "South Asia": 73,
@@ -2608,9 +2278,9 @@
     },
     {
       "date": "2026-07-31",
-      "departures": 202,
-      "arrivals": 201,
-      "total": 403,
+      "departures": null,
+      "arrivals": null,
+      "total": 268,
       "regions": {
         "Middle East": 106,
         "South Asia": 75,
@@ -2623,9 +2293,9 @@
     },
     {
       "date": "2026-08-01",
-      "departures": 200,
-      "arrivals": 202,
-      "total": 402,
+      "departures": null,
+      "arrivals": null,
+      "total": 255,
       "regions": {
         "Middle East": 111,
         "South Asia": 66,
@@ -2638,9 +2308,9 @@
     },
     {
       "date": "2026-08-02",
-      "departures": 198,
-      "arrivals": 203,
-      "total": 401,
+      "departures": null,
+      "arrivals": null,
+      "total": 254,
       "regions": {
         "Middle East": 106,
         "South Asia": 66,
@@ -2653,9 +2323,9 @@
     },
     {
       "date": "2026-08-03",
-      "departures": 194,
-      "arrivals": 204,
-      "total": 398,
+      "departures": null,
+      "arrivals": null,
+      "total": 256,
       "regions": {
         "Middle East": 99,
         "Unknown": 64,
@@ -2668,9 +2338,9 @@
     },
     {
       "date": "2026-08-04",
-      "departures": 205,
-      "arrivals": 214,
-      "total": 419,
+      "departures": null,
+      "arrivals": null,
+      "total": 247,
       "regions": {
         "South Asia": 60,
         "Middle East": 89,
@@ -2683,9 +2353,9 @@
     },
     {
       "date": "2026-08-05",
-      "departures": 209,
-      "arrivals": 214,
-      "total": 423,
+      "departures": null,
+      "arrivals": null,
+      "total": 262,
       "regions": {
         "Middle East": 98,
         "Unknown": 70,
@@ -2698,9 +2368,9 @@
     },
     {
       "date": "2026-08-06",
-      "departures": 211,
-      "arrivals": 217,
-      "total": 428,
+      "departures": null,
+      "arrivals": null,
+      "total": 256,
       "regions": {
         "Middle East": 100,
         "South Asia": 66,
@@ -2713,9 +2383,9 @@
     },
     {
       "date": "2026-08-07",
-      "departures": 203,
-      "arrivals": 198,
-      "total": 401,
+      "departures": null,
+      "arrivals": null,
+      "total": 279,
       "regions": {
         "Asia-Pacific": 6,
         "Middle East": 95,
@@ -2728,9 +2398,9 @@
     },
     {
       "date": "2026-08-08",
-      "departures": 209,
-      "arrivals": 210,
-      "total": 419,
+      "departures": null,
+      "arrivals": null,
+      "total": 260,
       "regions": {
         "Asia-Pacific": 6,
         "South Asia": 55,
@@ -2743,9 +2413,9 @@
     },
     {
       "date": "2026-08-09",
-      "departures": 207,
-      "arrivals": 208,
-      "total": 415,
+      "departures": null,
+      "arrivals": null,
+      "total": 270,
       "regions": {
         "Middle East": 99,
         "Asia-Pacific": 8,
@@ -2758,9 +2428,9 @@
     },
     {
       "date": "2026-08-10",
-      "departures": 207,
-      "arrivals": 205,
-      "total": 412,
+      "departures": null,
+      "arrivals": null,
+      "total": 264,
       "regions": {
         "Unknown": 70,
         "Middle East": 101,
@@ -2773,9 +2443,9 @@
     },
     {
       "date": "2026-08-11",
-      "departures": 208,
-      "arrivals": 213,
-      "total": 421,
+      "departures": null,
+      "arrivals": null,
+      "total": 259,
       "regions": {
         "Unknown": 71,
         "Middle East": 95,
@@ -2788,9 +2458,9 @@
     },
     {
       "date": "2026-08-12",
-      "departures": 209,
-      "arrivals": 207,
-      "total": 416,
+      "departures": null,
+      "arrivals": null,
+      "total": 269,
       "regions": {
         "Middle East": 98,
         "Africa": 15,
@@ -2803,9 +2473,9 @@
     },
     {
       "date": "2026-08-13",
-      "departures": 218,
-      "arrivals": 216,
-      "total": 434,
+      "departures": null,
+      "arrivals": null,
+      "total": 259,
       "regions": {
         "Middle East": 103,
         "Africa": 13,
@@ -2822,13 +2492,15 @@
       "arrivals": 196,
       "total": 396,
       "regions": {},
-      "flights": []
+      "flights": [],
+      "source": "fr24-schedule",
+      "provisional": true
     },
     {
       "date": "2026-08-15",
-      "departures": 212,
-      "arrivals": 212,
-      "total": 424,
+      "departures": null,
+      "arrivals": null,
+      "total": 263,
       "regions": {
         "Asia-Pacific": 6,
         "Middle East": 110,
@@ -2841,9 +2513,9 @@
     },
     {
       "date": "2026-08-16",
-      "departures": 205,
-      "arrivals": 205,
-      "total": 410,
+      "departures": null,
+      "arrivals": null,
+      "total": 268,
       "regions": {
         "Middle East": 101,
         "Asia-Pacific": 8,
@@ -2856,9 +2528,9 @@
     },
     {
       "date": "2026-08-17",
-      "departures": 198,
-      "arrivals": 198,
-      "total": 396,
+      "departures": null,
+      "arrivals": null,
+      "total": 256,
       "regions": {
         "Middle East": 98,
         "Unknown": 65,
@@ -2871,9 +2543,9 @@
     },
     {
       "date": "2026-08-18",
-      "departures": 204,
-      "arrivals": 202,
-      "total": 406,
+      "departures": null,
+      "arrivals": null,
+      "total": 257,
       "regions": {
         "Middle East": 89,
         "South Asia": 65,
@@ -2886,9 +2558,9 @@
     },
     {
       "date": "2026-08-19",
-      "departures": 207,
-      "arrivals": 199,
-      "total": 406,
+      "departures": null,
+      "arrivals": null,
+      "total": 260,
       "regions": {
         "Middle East": 93,
         "South Asia": 62,
@@ -2901,9 +2573,9 @@
     },
     {
       "date": "2026-08-20",
-      "departures": 212,
-      "arrivals": 208,
-      "total": 420,
+      "departures": null,
+      "arrivals": null,
+      "total": 259,
       "regions": {
         "Unknown": 69,
         "Middle East": 95,
@@ -2916,9 +2588,9 @@
     },
     {
       "date": "2026-08-21",
-      "departures": 197,
-      "arrivals": 196,
-      "total": 393,
+      "departures": null,
+      "arrivals": null,
+      "total": 262,
       "regions": {
         "Asia-Pacific": 6,
         "Middle East": 92,
@@ -2931,9 +2603,9 @@
     },
     {
       "date": "2026-08-22",
-      "departures": 199,
-      "arrivals": 197,
-      "total": 396,
+      "departures": null,
+      "arrivals": null,
+      "total": 250,
       "regions": {
         "Asia-Pacific": 6,
         "Middle East": 102,
@@ -2946,9 +2618,9 @@
     },
     {
       "date": "2026-08-23",
-      "departures": 195,
-      "arrivals": 195,
-      "total": 390,
+      "departures": null,
+      "arrivals": null,
+      "total": 247,
       "regions": {
         "Middle East": 84,
         "South Asia": 63,
@@ -2961,9 +2633,9 @@
     },
     {
       "date": "2026-08-24",
-      "departures": 194,
-      "arrivals": 195,
-      "total": 389,
+      "departures": null,
+      "arrivals": null,
+      "total": 245,
       "regions": {
         "Middle East": 88,
         "Unknown": 64,
@@ -2976,9 +2648,9 @@
     },
     {
       "date": "2026-08-25",
-      "departures": 198,
-      "arrivals": 197,
-      "total": 395,
+      "departures": null,
+      "arrivals": null,
+      "total": 258,
       "regions": {
         "Unknown": 73,
         "Middle East": 90,
@@ -2991,9 +2663,9 @@
     },
     {
       "date": "2026-08-26",
-      "departures": 202,
-      "arrivals": 199,
-      "total": 401,
+      "departures": null,
+      "arrivals": null,
+      "total": 248,
       "regions": {
         "Middle East": 87,
         "South Asia": 60,
@@ -3010,13 +2682,15 @@
       "arrivals": 191,
       "total": 385,
       "regions": {},
-      "flights": []
+      "flights": [],
+      "source": "fr24-schedule",
+      "provisional": true
     },
     {
       "date": "2026-08-28",
-      "departures": 187,
-      "arrivals": 182,
-      "total": 369,
+      "departures": null,
+      "arrivals": null,
+      "total": 251,
       "regions": {
         "Africa": 16,
         "Middle East": 84,
@@ -3029,9 +2703,9 @@
     },
     {
       "date": "2026-08-29",
-      "departures": 190,
-      "arrivals": 190,
-      "total": 380,
+      "departures": null,
+      "arrivals": null,
+      "total": 252,
       "regions": {
         "Unknown": 71,
         "Europe": 11,
@@ -3044,9 +2718,9 @@
     },
     {
       "date": "2026-08-30",
-      "departures": 185,
-      "arrivals": 190,
-      "total": 375,
+      "departures": null,
+      "arrivals": null,
+      "total": 237,
       "regions": {
         "Middle East": 81,
         "Europe": 13,
@@ -3059,9 +2733,9 @@
     },
     {
       "date": "2026-08-31",
-      "departures": 173,
-      "arrivals": 189,
-      "total": 362,
+      "departures": null,
+      "arrivals": null,
+      "total": 248,
       "regions": {
         "Unknown": 67,
         "South Asia": 65,
@@ -3074,9 +2748,9 @@
     },
     {
       "date": "2026-09-01",
-      "departures": 177,
-      "arrivals": 183,
-      "total": 360,
+      "departures": null,
+      "arrivals": null,
+      "total": 231,
       "regions": {
         "Middle East": 83,
         "Europe": 8,
@@ -3089,9 +2763,9 @@
     },
     {
       "date": "2026-09-02",
-      "departures": 183,
-      "arrivals": 189,
-      "total": 372,
+      "departures": null,
+      "arrivals": null,
+      "total": 238,
       "regions": {
         "Middle East": 84,
         "Unknown": 64,
@@ -3104,9 +2778,9 @@
     },
     {
       "date": "2026-09-03",
-      "departures": 182,
-      "arrivals": 188,
-      "total": 370,
+      "departures": null,
+      "arrivals": null,
+      "total": 240,
       "regions": {
         "Unknown": 68,
         "Middle East": 86,
@@ -3119,9 +2793,9 @@
     },
     {
       "date": "2026-09-04",
-      "departures": 180,
-      "arrivals": 184,
-      "total": 364,
+      "departures": null,
+      "arrivals": null,
+      "total": 246,
       "regions": {
         "Middle East": 79,
         "Unknown": 71,
@@ -3134,9 +2808,9 @@
     },
     {
       "date": "2026-09-05",
-      "departures": 174,
-      "arrivals": 180,
-      "total": 354,
+      "departures": null,
+      "arrivals": null,
+      "total": 233,
       "regions": {
         "Middle East": 88,
         "Unknown": 63,
@@ -3149,9 +2823,9 @@
     },
     {
       "date": "2026-09-06",
-      "departures": 168,
-      "arrivals": 176,
-      "total": 344,
+      "departures": null,
+      "arrivals": null,
+      "total": 227,
       "regions": {
         "Unknown": 60,
         "Middle East": 81,
@@ -3164,9 +2838,9 @@
     },
     {
       "date": "2026-09-07",
-      "departures": 172,
-      "arrivals": 178,
-      "total": 350,
+      "departures": null,
+      "arrivals": null,
+      "total": 222,
       "regions": {
         "Unknown": 61,
         "Middle East": 80,
@@ -3179,9 +2853,9 @@
     },
     {
       "date": "2026-09-08",
-      "departures": 173,
-      "arrivals": 178,
-      "total": 351,
+      "departures": null,
+      "arrivals": null,
+      "total": 221,
       "regions": {
         "Middle East": 75,
         "Europe": 8,
@@ -3194,9 +2868,9 @@
     },
     {
       "date": "2026-09-09",
-      "departures": 180,
-      "arrivals": 184,
-      "total": 364,
+      "departures": null,
+      "arrivals": null,
+      "total": 227,
       "regions": {
         "Middle East": 74,
         "Unknown": 67,
@@ -3213,13 +2887,15 @@
       "arrivals": 182,
       "total": 362,
       "regions": {},
-      "flights": []
+      "flights": [],
+      "source": "fr24-schedule",
+      "provisional": true
     },
     {
       "date": "2026-09-11",
-      "departures": 180,
-      "arrivals": 181,
-      "total": 361,
+      "departures": null,
+      "arrivals": null,
+      "total": 233,
       "regions": {
         "Middle East": 74,
         "Unknown": 64,
@@ -3232,9 +2908,9 @@
     },
     {
       "date": "2026-09-12",
-      "departures": 173,
-      "arrivals": 180,
-      "total": 353,
+      "departures": null,
+      "arrivals": null,
+      "total": 240,
       "regions": {
         "Middle East": 88,
         "Unknown": 68,
@@ -3247,9 +2923,9 @@
     },
     {
       "date": "2026-09-13",
-      "departures": 169,
-      "arrivals": 174,
-      "total": 343,
+      "departures": null,
+      "arrivals": null,
+      "total": 226,
       "regions": {
         "Asia-Pacific": 7,
         "Unknown": 60,
@@ -3262,9 +2938,9 @@
     },
     {
       "date": "2026-09-14",
-      "departures": 172,
-      "arrivals": 177,
-      "total": 349,
+      "departures": null,
+      "arrivals": null,
+      "total": 220,
       "regions": {
         "Unknown": 64,
         "Europe": 10,
@@ -3277,9 +2953,9 @@
     },
     {
       "date": "2026-09-15",
-      "departures": 165,
-      "arrivals": 168,
-      "total": 333,
+      "departures": null,
+      "arrivals": null,
+      "total": 220,
       "regions": {
         "Europe": 7,
         "Unknown": 72,
@@ -3292,9 +2968,9 @@
     },
     {
       "date": "2026-09-16",
-      "departures": 179,
-      "arrivals": 178,
-      "total": 357,
+      "departures": null,
+      "arrivals": null,
+      "total": 203,
       "regions": {
         "Unknown": 54,
         "Europe": 8,
@@ -3307,9 +2983,9 @@
     },
     {
       "date": "2026-09-17",
-      "departures": 178,
-      "arrivals": 180,
-      "total": 358,
+      "departures": null,
+      "arrivals": null,
+      "total": 218,
       "regions": {
         "Middle East": 79,
         "Europe": 8,
@@ -3322,9 +2998,9 @@
     },
     {
       "date": "2026-09-18",
-      "departures": 172,
-      "arrivals": 175,
-      "total": 347,
+      "departures": null,
+      "arrivals": null,
+      "total": 226,
       "regions": {
         "Middle East": 71,
         "Unknown": 62,
@@ -3337,9 +3013,9 @@
     },
     {
       "date": "2026-09-19",
-      "departures": 168,
-      "arrivals": 174,
-      "total": 342,
+      "departures": null,
+      "arrivals": null,
+      "total": 225,
       "regions": {
         "Middle East": 84,
         "Unknown": 62,
@@ -3352,9 +3028,9 @@
     },
     {
       "date": "2026-09-20",
-      "departures": 163,
-      "arrivals": 173,
-      "total": 336,
+      "departures": null,
+      "arrivals": null,
+      "total": 216,
       "regions": {
         "Middle East": 75,
         "Europe": 13,
@@ -3367,9 +3043,9 @@
     },
     {
       "date": "2026-09-21",
-      "departures": 160,
-      "arrivals": 163,
-      "total": 323,
+      "departures": null,
+      "arrivals": null,
+      "total": 210,
       "regions": {
         "Europe": 13,
         "Unknown": 55,
@@ -3382,9 +3058,9 @@
     },
     {
       "date": "2026-09-22",
-      "departures": 160,
-      "arrivals": 162,
-      "total": 322,
+      "departures": null,
+      "arrivals": null,
+      "total": 199,
       "regions": {
         "Middle East": 70,
         "Unknown": 63,
@@ -3397,9 +3073,9 @@
     },
     {
       "date": "2026-09-23",
-      "departures": 177,
-      "arrivals": 177,
-      "total": 354,
+      "departures": null,
+      "arrivals": null,
+      "total": 207,
       "regions": {
         "Middle East": 70,
         "Unknown": 55,
@@ -3412,9 +3088,9 @@
     },
     {
       "date": "2026-09-24",
-      "departures": 175,
-      "arrivals": 177,
-      "total": 352,
+      "departures": null,
+      "arrivals": null,
+      "total": 98,
       "regions": {
         "South Asia": 35,
         "Unknown": 22,
@@ -3427,9 +3103,9 @@
     },
     {
       "date": "2026-09-25",
-      "departures": 171,
-      "arrivals": 173,
-      "total": 344,
+      "departures": null,
+      "arrivals": null,
+      "total": 210,
       "regions": {
         "South Asia": 58,
         "Unknown": 52,
@@ -3442,9 +3118,9 @@
     },
     {
       "date": "2026-09-26",
-      "departures": 172,
-      "arrivals": 174,
-      "total": 346,
+      "departures": null,
+      "arrivals": null,
+      "total": 223,
       "regions": {
         "Middle East": 83,
         "Unknown": 60,
@@ -3457,9 +3133,9 @@
     },
     {
       "date": "2026-09-27",
-      "departures": 165,
-      "arrivals": 173,
-      "total": 338,
+      "departures": null,
+      "arrivals": null,
+      "total": 210,
       "regions": {
         "Europe": 12,
         "Middle East": 75,
@@ -3472,9 +3148,9 @@
     },
     {
       "date": "2026-09-28",
-      "departures": 155,
-      "arrivals": 167,
-      "total": 322,
+      "departures": null,
+      "arrivals": null,
+      "total": 207,
       "regions": {
         "Unknown": 54,
         "Middle East": 73,
@@ -3487,9 +3163,9 @@
     },
     {
       "date": "2026-09-29",
-      "departures": 156,
-      "arrivals": 163,
-      "total": 319,
+      "departures": null,
+      "arrivals": null,
+      "total": 167,
       "regions": {
         "Middle East": 55,
         "Europe": 6,
@@ -3502,9 +3178,9 @@
     },
     {
       "date": "2026-09-30",
-      "departures": 178,
-      "arrivals": 181,
-      "total": 359,
+      "departures": null,
+      "arrivals": null,
+      "total": 207,
       "regions": {
         "Unknown": 51,
         "South Asia": 58,
@@ -3517,9 +3193,9 @@
     },
     {
       "date": "2026-10-01",
-      "departures": 170,
-      "arrivals": 180,
-      "total": 350,
+      "departures": null,
+      "arrivals": null,
+      "total": 216,
       "regions": {
         "Unknown": 56,
         "Europe": 10,
@@ -3536,13 +3212,15 @@
       "arrivals": 178,
       "total": 343,
       "regions": {},
-      "flights": []
+      "flights": [],
+      "source": "fr24-schedule",
+      "provisional": true
     },
     {
       "date": "2026-10-03",
-      "departures": 173,
-      "arrivals": 172,
-      "total": 345,
+      "departures": null,
+      "arrivals": null,
+      "total": 223,
       "regions": {
         "Middle East": 81,
         "Unknown": 64,
@@ -3555,9 +3233,9 @@
     },
     {
       "date": "2026-10-04",
-      "departures": 167,
-      "arrivals": 172,
-      "total": 339,
+      "departures": null,
+      "arrivals": null,
+      "total": 215,
       "regions": {
         "Europe": 10,
         "Middle East": 79,
@@ -3570,9 +3248,9 @@
     },
     {
       "date": "2026-10-05",
-      "departures": 156,
-      "arrivals": 162,
-      "total": 318,
+      "departures": null,
+      "arrivals": null,
+      "total": 212,
       "regions": {
         "Unknown": 54,
         "Middle East": 77,
@@ -3585,9 +3263,9 @@
     },
     {
       "date": "2026-10-06",
-      "departures": 155,
-      "arrivals": 168,
-      "total": 323,
+      "departures": null,
+      "arrivals": null,
+      "total": 192,
       "regions": {
         "Middle East": 67,
         "Europe": 10,
@@ -3600,9 +3278,9 @@
     },
     {
       "date": "2026-10-07",
-      "departures": 169,
-      "arrivals": 179,
-      "total": 348,
+      "departures": null,
+      "arrivals": null,
+      "total": 207,
       "regions": {
         "South Asia": 56,
         "Europe": 11,
@@ -3615,9 +3293,9 @@
     },
     {
       "date": "2026-10-08",
-      "departures": 161,
-      "arrivals": 172,
-      "total": 333,
+      "departures": null,
+      "arrivals": null,
+      "total": 133,
       "regions": {
         "Middle East": 42,
         "Unknown": 36,
@@ -3630,9 +3308,9 @@
     },
     {
       "date": "2026-10-09",
-      "departures": 165,
-      "arrivals": 174,
-      "total": 339,
+      "departures": null,
+      "arrivals": null,
+      "total": 210,
       "regions": {
         "Europe": 10,
         "Unknown": 56,
@@ -3645,9 +3323,9 @@
     },
     {
       "date": "2026-10-10",
-      "departures": 171,
-      "arrivals": 178,
-      "total": 349,
+      "departures": null,
+      "arrivals": null,
+      "total": 206,
       "regions": {
         "Middle East": 75,
         "Unknown": 50,
@@ -3660,9 +3338,9 @@
     },
     {
       "date": "2026-10-11",
-      "departures": 161,
-      "arrivals": 172,
-      "total": 333,
+      "departures": null,
+      "arrivals": null,
+      "total": 213,
       "regions": {
         "Europe": 14,
         "South Asia": 55,
@@ -3675,9 +3353,9 @@
     },
     {
       "date": "2026-10-12",
-      "departures": 158,
-      "arrivals": 154,
-      "total": 312,
+      "departures": null,
+      "arrivals": null,
+      "total": 198,
       "regions": {
         "Unknown": 55,
         "Middle East": 64,
@@ -3690,9 +3368,9 @@
     },
     {
       "date": "2026-10-13",
-      "departures": 156,
-      "arrivals": 163,
-      "total": 319,
+      "departures": null,
+      "arrivals": null,
+      "total": 184,
       "regions": {
         "Middle East": 62,
         "Unknown": 52,
@@ -3705,9 +3383,9 @@
     },
     {
       "date": "2026-10-14",
-      "departures": 179,
-      "arrivals": 179,
-      "total": 358,
+      "departures": null,
+      "arrivals": null,
+      "total": 206,
       "regions": {
         "Unknown": 51,
         "Middle East": 66,
@@ -3720,9 +3398,9 @@
     },
     {
       "date": "2026-10-15",
-      "departures": 170,
-      "arrivals": 178,
-      "total": 348,
+      "departures": null,
+      "arrivals": null,
+      "total": 207,
       "regions": {
         "Middle East": 69,
         "Unknown": 57,
@@ -3735,9 +3413,9 @@
     },
     {
       "date": "2026-10-16",
-      "departures": 162,
-      "arrivals": 166,
-      "total": 328,
+      "departures": null,
+      "arrivals": null,
+      "total": 206,
       "regions": {
         "Middle East": 61,
         "Unknown": 53,
@@ -3750,9 +3428,9 @@
     },
     {
       "date": "2026-10-17",
-      "departures": 165,
-      "arrivals": 168,
-      "total": 333,
+      "departures": null,
+      "arrivals": null,
+      "total": 205,
       "regions": {
         "Middle East": 77,
         "Unknown": 47,
@@ -3765,9 +3443,9 @@
     },
     {
       "date": "2026-10-18",
-      "departures": 153,
-      "arrivals": 165,
-      "total": 318,
+      "departures": null,
+      "arrivals": null,
+      "total": 210,
       "regions": {
         "Europe": 14,
         "Middle East": 67,
@@ -3780,9 +3458,9 @@
     },
     {
       "date": "2026-10-19",
-      "departures": 150,
-      "arrivals": 155,
-      "total": 305,
+      "departures": null,
+      "arrivals": null,
+      "total": 194,
       "regions": {
         "Unknown": 50,
         "South Asia": 53,
@@ -3795,9 +3473,9 @@
     },
     {
       "date": "2026-10-20",
-      "departures": 154,
-      "arrivals": 155,
-      "total": 309,
+      "departures": null,
+      "arrivals": null,
+      "total": 187,
       "regions": {
         "Europe": 9,
         "Middle East": 64,
@@ -3810,9 +3488,9 @@
     },
     {
       "date": "2026-10-21",
-      "departures": 174,
-      "arrivals": 171,
-      "total": 345,
+      "departures": null,
+      "arrivals": null,
+      "total": 198,
       "regions": {
         "Middle East": 64,
         "Unknown": 51,
@@ -3825,9 +3503,9 @@
     },
     {
       "date": "2026-10-22",
-      "departures": 161,
-      "arrivals": 168,
-      "total": 329,
+      "departures": null,
+      "arrivals": null,
+      "total": 211,
       "regions": {
         "Europe": 10,
         "Middle East": 73,
@@ -3840,9 +3518,9 @@
     },
     {
       "date": "2026-10-23",
-      "departures": 164,
-      "arrivals": 164,
-      "total": 328,
+      "departures": null,
+      "arrivals": null,
+      "total": 211,
       "regions": {
         "Middle East": 73,
         "Unknown": 56,
@@ -3855,9 +3533,9 @@
     },
     {
       "date": "2026-10-24",
-      "departures": 170,
-      "arrivals": 173,
-      "total": 343,
+      "departures": null,
+      "arrivals": null,
+      "total": 211,
       "regions": {
         "Middle East": 73,
         "Unknown": 56,
@@ -3870,9 +3548,9 @@
     },
     {
       "date": "2026-10-25",
-      "departures": 168,
-      "arrivals": 167,
-      "total": 335,
+      "departures": null,
+      "arrivals": null,
+      "total": 211,
       "regions": {
         "Middle East": 73,
         "Unknown": 56,
@@ -3885,9 +3563,9 @@
     },
     {
       "date": "2026-10-26",
-      "departures": 162,
-      "arrivals": 165,
-      "total": 327,
+      "departures": null,
+      "arrivals": null,
+      "total": 206,
       "regions": {
         "Unknown": 53,
         "Europe": 15,
@@ -3900,9 +3578,9 @@
     },
     {
       "date": "2026-10-27",
-      "departures": 157,
-      "arrivals": 155,
-      "total": 312,
+      "departures": null,
+      "arrivals": null,
+      "total": 191,
       "regions": {
         "Europe": 10,
         "Unknown": 48,
@@ -3915,9 +3593,9 @@
     },
     {
       "date": "2026-10-28",
-      "departures": 169,
-      "arrivals": 169,
-      "total": 338,
+      "departures": null,
+      "arrivals": null,
+      "total": 203,
       "regions": {
         "Unknown": 60,
         "Europe": 7,
@@ -3930,9 +3608,9 @@
     },
     {
       "date": "2026-10-29",
-      "departures": 163,
-      "arrivals": 168,
-      "total": 331,
+      "departures": null,
+      "arrivals": null,
+      "total": 199,
       "regions": {
         "Middle East": 75,
         "Europe": 9,
@@ -3945,9 +3623,9 @@
     },
     {
       "date": "2026-10-30",
-      "departures": 157,
-      "arrivals": 168,
-      "total": 325,
+      "departures": null,
+      "arrivals": null,
+      "total": 210,
       "regions": {
         "Unknown": 57,
         "Europe": 16,
@@ -3960,9 +3638,9 @@
     },
     {
       "date": "2026-10-31",
-      "departures": 170,
-      "arrivals": 177,
-      "total": 347,
+      "departures": null,
+      "arrivals": null,
+      "total": 206,
       "regions": {
         "Europe": 18,
         "Middle East": 70,
@@ -3975,9 +3653,9 @@
     },
     {
       "date": "2026-11-01",
-      "departures": 168,
-      "arrivals": 176,
-      "total": 344,
+      "departures": null,
+      "arrivals": null,
+      "total": 217,
       "regions": {
         "Unknown": 58,
         "Europe": 15,
@@ -3990,9 +3668,9 @@
     },
     {
       "date": "2026-11-02",
-      "departures": 166,
-      "arrivals": 165,
-      "total": 331,
+      "departures": null,
+      "arrivals": null,
+      "total": 211,
       "regions": {
         "Africa": 7,
         "Middle East": 73,
@@ -4005,9 +3683,9 @@
     },
     {
       "date": "2026-11-03",
-      "departures": 156,
-      "arrivals": 166,
-      "total": 322,
+      "departures": null,
+      "arrivals": null,
+      "total": 199,
       "regions": {
         "Unknown": 57,
         "Middle East": 74,
@@ -4020,9 +3698,9 @@
     },
     {
       "date": "2026-11-04",
-      "departures": 169,
-      "arrivals": 181,
-      "total": 350,
+      "departures": null,
+      "arrivals": null,
+      "total": 209,
       "regions": {
         "South Asia": 47,
         "Europe": 10,
@@ -4035,9 +3713,9 @@
     },
     {
       "date": "2026-11-05",
-      "departures": 162,
-      "arrivals": 177,
-      "total": 339,
+      "departures": null,
+      "arrivals": null,
+      "total": 206,
       "regions": {
         "Unknown": 49,
         "Middle East": 76,
@@ -4050,9 +3728,9 @@
     },
     {
       "date": "2026-11-06",
-      "departures": 167,
-      "arrivals": 174,
-      "total": 341,
+      "departures": null,
+      "arrivals": null,
+      "total": 209,
       "regions": {
         "Middle East": 68,
         "South Asia": 55,
@@ -4065,9 +3743,9 @@
     },
     {
       "date": "2026-11-07",
-      "departures": 172,
-      "arrivals": 180,
-      "total": 352,
+      "departures": null,
+      "arrivals": null,
+      "total": 216,
       "regions": {
         "Unknown": 64,
         "Europe": 15,
@@ -4080,9 +3758,9 @@
     },
     {
       "date": "2026-11-08",
-      "departures": 162,
-      "arrivals": 171,
-      "total": 333,
+      "departures": null,
+      "arrivals": null,
+      "total": 84,
       "regions": {
         "South Asia": 29,
         "Middle East": 19,
@@ -4095,9 +3773,9 @@
     },
     {
       "date": "2026-11-09",
-      "departures": 164,
-      "arrivals": 155,
-      "total": 319,
+      "departures": null,
+      "arrivals": null,
+      "total": 214,
       "regions": {
         "Middle East": 72,
         "Unknown": 62,
@@ -4110,9 +3788,9 @@
     },
     {
       "date": "2026-11-10",
-      "departures": 154,
-      "arrivals": 164,
-      "total": 318,
+      "departures": null,
+      "arrivals": null,
+      "total": 196,
       "regions": {
         "Middle East": 75,
         "Unknown": 51,
@@ -4125,9 +3803,9 @@
     },
     {
       "date": "2026-11-11",
-      "departures": 167,
-      "arrivals": 178,
-      "total": 345,
+      "departures": null,
+      "arrivals": null,
+      "total": 204,
       "regions": {
         "South Asia": 48,
         "Europe": 7,
@@ -4140,9 +3818,9 @@
     },
     {
       "date": "2026-11-12",
-      "departures": 166,
-      "arrivals": 177,
-      "total": 343,
+      "departures": null,
+      "arrivals": null,
+      "total": 207,
       "regions": {
         "Unknown": 50,
         "Middle East": 79,
@@ -4155,9 +3833,9 @@
     },
     {
       "date": "2026-11-13",
-      "departures": 163,
-      "arrivals": 174,
-      "total": 337,
+      "departures": null,
+      "arrivals": null,
+      "total": 216,
       "regions": {
         "South Asia": 58,
         "Unknown": 59,
@@ -4170,9 +3848,9 @@
     },
     {
       "date": "2026-11-14",
-      "departures": 158,
-      "arrivals": 170,
-      "total": 328,
+      "departures": null,
+      "arrivals": null,
+      "total": 220,
       "regions": {
         "Unknown": 62,
         "Europe": 16,
@@ -4185,9 +3863,9 @@
     },
     {
       "date": "2026-11-15",
-      "departures": 156,
-      "arrivals": 156,
-      "total": 312,
+      "departures": null,
+      "arrivals": null,
+      "total": 206,
       "regions": {
         "Europe": 17,
         "Asia-Pacific": 8,
@@ -4200,9 +3878,9 @@
     },
     {
       "date": "2026-11-16",
-      "departures": 155,
-      "arrivals": 150,
-      "total": 305,
+      "departures": null,
+      "arrivals": null,
+      "total": 202,
       "regions": {
         "Asia-Pacific": 5,
         "Middle East": 73,
@@ -4215,9 +3893,9 @@
     },
     {
       "date": "2026-11-17",
-      "departures": 154,
-      "arrivals": 148,
-      "total": 302,
+      "departures": null,
+      "arrivals": null,
+      "total": 193,
       "regions": {
         "Europe": 10,
         "Middle East": 76,
@@ -4230,9 +3908,9 @@
     },
     {
       "date": "2026-11-18",
-      "departures": 174,
-      "arrivals": 167,
-      "total": 341,
+      "departures": null,
+      "arrivals": null,
+      "total": 200,
       "regions": {
         "Middle East": 74,
         "Unknown": 54,
@@ -4245,9 +3923,9 @@
     },
     {
       "date": "2026-11-19",
-      "departures": 175,
-      "arrivals": 171,
-      "total": 346,
+      "departures": null,
+      "arrivals": null,
+      "total": 208,
       "regions": {
         "Middle East": 79,
         "South Asia": 56,
@@ -4260,9 +3938,9 @@
     },
     {
       "date": "2026-11-20",
-      "departures": 166,
-      "arrivals": 168,
-      "total": 334,
+      "departures": null,
+      "arrivals": null,
+      "total": 216,
       "regions": {
         "Africa": 11,
         "Middle East": 72,
@@ -4275,9 +3953,9 @@
     },
     {
       "date": "2026-11-21",
-      "departures": 163,
-      "arrivals": 176,
-      "total": 339,
+      "departures": null,
+      "arrivals": null,
+      "total": 220,
       "regions": {
         "South Asia": 54,
         "Europe": 17,
@@ -4290,9 +3968,9 @@
     },
     {
       "date": "2026-11-22",
-      "departures": 156,
-      "arrivals": 171,
-      "total": 327,
+      "departures": null,
+      "arrivals": null,
+      "total": 212,
       "regions": {
         "Unknown": 56,
         "Europe": 18,
@@ -4305,9 +3983,9 @@
     },
     {
       "date": "2026-11-23",
-      "departures": 159,
-      "arrivals": 155,
-      "total": 314,
+      "departures": null,
+      "arrivals": null,
+      "total": 216,
       "regions": {
         "Middle East": 75,
         "Unknown": 61,
@@ -4320,9 +3998,9 @@
     },
     {
       "date": "2026-11-24",
-      "departures": 154,
-      "arrivals": 150,
-      "total": 304,
+      "departures": null,
+      "arrivals": null,
+      "total": 201,
       "regions": {
         "Middle East": 81,
         "Unknown": 50,
@@ -4335,9 +4013,9 @@
     },
     {
       "date": "2026-11-25",
-      "departures": 171,
-      "arrivals": 159,
-      "total": 330,
+      "departures": null,
+      "arrivals": null,
+      "total": 211,
       "regions": {
         "Middle East": 75,
         "Unknown": 53,
@@ -4350,9 +4028,9 @@
     },
     {
       "date": "2026-11-26",
-      "departures": 168,
-      "arrivals": 161,
-      "total": 329,
+      "departures": null,
+      "arrivals": null,
+      "total": 202,
       "regions": {
         "Middle East": 77,
         "Unknown": 50,
@@ -4369,7 +4047,9 @@
       "arrivals": 166,
       "total": 335,
       "regions": {},
-      "flights": []
+      "flights": [],
+      "source": "fr24-schedule",
+      "provisional": true
     },
     {
       "date": "2026-11-28",
@@ -4377,13 +4057,15 @@
       "arrivals": 171,
       "total": 335,
       "regions": {},
-      "flights": []
+      "flights": [],
+      "source": "fr24-schedule",
+      "provisional": true
     },
     {
       "date": "2026-11-29",
-      "departures": 166,
-      "arrivals": 169,
-      "total": 335,
+      "departures": null,
+      "arrivals": null,
+      "total": 210,
       "regions": {
         "Unknown": 53,
         "Middle East": 72,
@@ -4400,7 +4082,9 @@
       "arrivals": 174,
       "total": 343,
       "regions": {},
-      "flights": []
+      "flights": [],
+      "source": "fr24-schedule",
+      "provisional": true
     },
     {
       "date": "2026-12-01",
@@ -4419,9 +4103,9 @@
     },
     {
       "date": "2026-12-02",
-      "departures": 173,
-      "arrivals": 174,
-      "total": 347,
+      "departures": null,
+      "arrivals": null,
+      "total": 228,
       "regions": {
         "Africa": 12,
         "South Asia": 53,
@@ -4434,9 +4118,9 @@
     },
     {
       "date": "2026-12-03",
-      "departures": 186,
-      "arrivals": 185,
-      "total": 371,
+      "departures": null,
+      "arrivals": null,
+      "total": 218,
       "regions": {
         "Unknown": 57,
         "Asia-Pacific": 5,
@@ -4449,9 +4133,9 @@
     },
     {
       "date": "2026-12-04",
-      "departures": 172,
-      "arrivals": 174,
-      "total": 346,
+      "departures": null,
+      "arrivals": null,
+      "total": 224,
       "regions": {
         "Africa": 14,
         "Middle East": 77,
@@ -4464,9 +4148,9 @@
     },
     {
       "date": "2026-12-05",
-      "departures": 177,
-      "arrivals": 182,
-      "total": 359,
+      "departures": null,
+      "arrivals": null,
+      "total": 229,
       "regions": {
         "Middle East": 82,
         "Europe": 15,
@@ -4479,9 +4163,9 @@
     },
     {
       "date": "2026-12-06",
-      "departures": 172,
-      "arrivals": 180,
-      "total": 352,
+      "departures": null,
+      "arrivals": null,
+      "total": 230,
       "regions": {
         "Unknown": 58,
         "Middle East": 82,
@@ -4498,13 +4182,15 @@
       "arrivals": 170,
       "total": 337,
       "regions": {},
-      "flights": []
+      "flights": [],
+      "source": "fr24-schedule",
+      "provisional": true
     },
     {
       "date": "2026-12-08",
-      "departures": 158,
-      "arrivals": 161,
-      "total": 319,
+      "departures": null,
+      "arrivals": null,
+      "total": 236,
       "regions": {
         "South Asia": 58,
         "Middle East": 86,
@@ -4521,7 +4207,9 @@
       "arrivals": 175,
       "total": 360,
       "regions": {},
-      "flights": []
+      "flights": [],
+      "source": "fr24-schedule",
+      "provisional": true
     },
     {
       "date": "2026-12-10",
@@ -4540,9 +4228,9 @@
     },
     {
       "date": "2026-12-11",
-      "departures": 178,
-      "arrivals": 171,
-      "total": 349,
+      "departures": null,
+      "arrivals": null,
+      "total": 224,
       "regions": {
         "South Asia": 59,
         "Middle East": 77,
@@ -4555,9 +4243,9 @@
     },
     {
       "date": "2026-12-12",
-      "departures": 187,
-      "arrivals": 177,
-      "total": 364,
+      "departures": null,
+      "arrivals": null,
+      "total": 231,
       "regions": {
         "Unknown": 64,
         "South Asia": 53,
@@ -4570,9 +4258,9 @@
     },
     {
       "date": "2026-12-13",
-      "departures": 181,
-      "arrivals": 173,
-      "total": 354,
+      "departures": null,
+      "arrivals": null,
+      "total": 231,
       "regions": {
         "South Asia": 53,
         "Middle East": 84,
@@ -4600,9 +4288,9 @@
     },
     {
       "date": "2026-12-15",
-      "departures": 184,
-      "arrivals": 169,
-      "total": 353,
+      "departures": null,
+      "arrivals": null,
+      "total": 215,
       "regions": {
         "Unknown": 50,
         "Africa": 10,
@@ -4615,9 +4303,9 @@
     },
     {
       "date": "2026-12-16",
-      "departures": 190,
-      "arrivals": 178,
-      "total": 368,
+      "departures": null,
+      "arrivals": null,
+      "total": 229,
       "regions": {
         "South Asia": 56,
         "Unknown": 60,
@@ -4634,13 +4322,15 @@
       "arrivals": 189,
       "total": 370,
       "regions": {},
-      "flights": []
+      "flights": [],
+      "source": "fr24-schedule",
+      "provisional": true
     },
     {
       "date": "2026-12-18",
-      "departures": 172,
-      "arrivals": 178,
-      "total": 350,
+      "departures": null,
+      "arrivals": null,
+      "total": 227,
       "regions": {
         "Unknown": 57,
         "Europe": 14,
@@ -4653,9 +4343,9 @@
     },
     {
       "date": "2026-12-19",
-      "departures": 179,
-      "arrivals": 186,
-      "total": 365,
+      "departures": null,
+      "arrivals": null,
+      "total": 232,
       "regions": {
         "Europe": 17,
         "Unknown": 64,
@@ -4668,9 +4358,9 @@
     },
     {
       "date": "2026-12-20",
-      "departures": 174,
-      "arrivals": 184,
-      "total": 358,
+      "departures": null,
+      "arrivals": null,
+      "total": 230,
       "regions": {
         "Europe": 19,
         "Unknown": 64,
@@ -4683,9 +4373,9 @@
     },
     {
       "date": "2026-12-21",
-      "departures": 178,
-      "arrivals": 177,
-      "total": 355,
+      "departures": null,
+      "arrivals": null,
+      "total": 237,
       "regions": {
         "Unknown": 60,
         "Middle East": 83,
@@ -4698,9 +4388,9 @@
     },
     {
       "date": "2026-12-22",
-      "departures": 166,
-      "arrivals": 186,
-      "total": 352,
+      "departures": null,
+      "arrivals": null,
+      "total": 224,
       "regions": {
         "South Asia": 54,
         "Unknown": 55,
@@ -4713,9 +4403,9 @@
     },
     {
       "date": "2026-12-23",
-      "departures": 180,
-      "arrivals": 195,
-      "total": 375,
+      "departures": null,
+      "arrivals": null,
+      "total": 235,
       "regions": {
         "Unknown": 60,
         "South Asia": 57,
@@ -4728,9 +4418,9 @@
     },
     {
       "date": "2026-12-24",
-      "departures": 177,
-      "arrivals": 189,
-      "total": 366,
+      "departures": null,
+      "arrivals": null,
+      "total": 232,
       "regions": {
         "Middle East": 88,
         "Unknown": 60,
@@ -4743,9 +4433,9 @@
     },
     {
       "date": "2026-12-25",
-      "departures": 168,
-      "arrivals": 182,
-      "total": 350,
+      "departures": null,
+      "arrivals": null,
+      "total": 221,
       "regions": {
         "Unknown": 54,
         "South Asia": 57,
@@ -4758,9 +4448,9 @@
     },
     {
       "date": "2026-12-26",
-      "departures": 177,
-      "arrivals": 190,
-      "total": 367,
+      "departures": null,
+      "arrivals": null,
+      "total": 235,
       "regions": {
         "Europe": 18,
         "Middle East": 82,
@@ -4773,9 +4463,9 @@
     },
     {
       "date": "2026-12-27",
-      "departures": 177,
-      "arrivals": 185,
-      "total": 362,
+      "departures": null,
+      "arrivals": null,
+      "total": 227,
       "regions": {
         "Middle East": 77,
         "Europe": 18,
@@ -4788,9 +4478,9 @@
     },
     {
       "date": "2026-12-28",
-      "departures": 174,
-      "arrivals": 170,
-      "total": 344,
+      "departures": null,
+      "arrivals": null,
+      "total": 236,
       "regions": {
         "Europe": 20,
         "Middle East": 81,
@@ -4803,9 +4493,9 @@
     },
     {
       "date": "2026-12-29",
-      "departures": 161,
-      "arrivals": 180,
-      "total": 341,
+      "departures": null,
+      "arrivals": null,
+      "total": 220,
       "regions": {
         "Middle East": 84,
         "Europe": 14,
@@ -4813,6 +4503,36 @@
         "Unknown": 55,
         "Africa": 10,
         "Asia-Pacific": 4
+      },
+      "source": "muscatairport.co.om"
+    },
+    {
+      "date": "2026-12-30",
+      "departures": null,
+      "arrivals": null,
+      "total": 238,
+      "regions": {
+        "Unknown": 66,
+        "South Asia": 54,
+        "Europe": 14,
+        "Middle East": 86,
+        "Africa": 12,
+        "Asia-Pacific": 6
+      },
+      "source": "muscatairport.co.om"
+    },
+    {
+      "date": "2026-12-31",
+      "departures": 117,
+      "arrivals": 111,
+      "total": 228,
+      "regions": {
+        "South Asia": 56,
+        "Middle East": 84,
+        "Unknown": 59,
+        "Africa": 11,
+        "Asia-Pacific": 5,
+        "Europe": 13
       },
       "source": "muscatairport.co.om"
     }
@@ -4830,6 +4550,6 @@
       "Africa": 9
     }
   },
-  "lastUpdated": "2026-12-29T16:08:40.536Z",
+  "lastUpdated": "2026-12-31T15:54:25.511Z",
   "preConflictAvg": 211
 }
