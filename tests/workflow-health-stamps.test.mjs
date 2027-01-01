@@ -143,6 +143,22 @@ test('log-flights-playwright.yml: runner pinned to ubuntu-24.04', () => {
   assert.strictEqual(jobs[0].runsOn, 'ubuntu-24.04', `runs-on was "${jobs[0].runsOn}"`);
 });
 
+test('update-market.yml: AIS failure warning prints in the health stamps step, not gated on steps.ais.outcome', () => {
+  const jobs = load('update-market.yml');
+  const steps = jobs[0].steps;
+  const health = steps.find(s => s.name === 'Write health timestamps');
+  assert.ok(health, 'update-market.yml: missing "Write health timestamps" step');
+  assert.ok(
+    health.runLines.some(l => l.includes('::warning::AIS ship count failed')),
+    'update-market.yml: "Write health stamps" must print the AIS ::warning::'
+  );
+  const failStep = steps[steps.length - 1];
+  assert.ok(
+    !failStep.runLines.some(l => l.includes('steps.ais.outcome')),
+    'update-market.yml: final step must not gate on steps.ais.outcome — the AIS step exits 0 even when the count fails'
+  );
+});
+
 test('update-data.yml: fetch step ids referenced by the health stamps exist', () => {
   const jobs = load('update-data.yml');
   const ids = new Set(jobs[0].steps.map(s => s.id).filter(Boolean));
