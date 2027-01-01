@@ -11,7 +11,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - run: node scripts/fetch-bonds.js
+      - name: Fetch bond data
+        id: fetch
+        run: node scripts/fetch-bonds.js
         continue-on-error: true
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
@@ -22,7 +24,14 @@ jobs:
       - name: Write health timestamp
         run: |
           eval "$(python scripts/extract-health-values.py bonds)"
-          python scripts/write-health.py bonds --method treasury-boe-mof --source-url "https://home.treasury.gov/" ${BONDS_OLD:+--old-value "$BONDS_OLD"} ${BONDS_NEW:+--new-value "$BONDS_NEW"}
+          python scripts/write-health.py bonds --status "${{ steps.fetch.outcome == 'success' && 'ok' || 'failed' }}" --data-date "$BONDS_DATA_DATE" --method treasury-boe-mof --source-url "https://home.treasury.gov/" ${BONDS_OLD:+--old-value "$BONDS_OLD"} ${BONDS_NEW:+--new-value "$BONDS_NEW"}
       - uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "data: update bond market yields"
+      - name: Fail workflow on fetch failure
+        if: always()
+        run: |
+          if [ "${{ steps.fetch.outcome }}" != "success" ]; then
+            echo "::error::Failed step: Fetch bond data"
+            exit 1
+          fi

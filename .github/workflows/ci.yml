@@ -53,6 +53,24 @@ jobs:
       - name: Test — flight capacity + airport cards
         run: node --test tests/flight-capacity.test.mjs
 
+      - name: Test — health status rules (CHO-1782)
+        run: node --test tests/health-status.test.mjs
+
+      - name: Test — workflow health stamps (CHO-1782)
+        run: node --test tests/workflow-health-stamps.test.mjs
+
+      - name: Test — write-health.py behaviour (CHO-1782)
+        run: node --test tests/write-health.test.mjs
+
+      - name: Test — extract-health-values.py (CHO-1782)
+        run: node --test tests/extract-health-values.test.mjs
+
+      - name: Test — update-market fetch status (CHO-1782)
+        run: node --test tests/update-market-status.test.mjs
+
+      - name: Test — official flight logger retries (CHO-1782)
+        run: node --test tests/log-official-flights.test.mjs
+
   python-lint:
     runs-on: ubuntu-latest
     steps:

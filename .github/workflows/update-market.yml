@@ -21,20 +21,24 @@ jobs:
           python-version: '3.12'
 
       - name: Count Gulf ships (AIS)
+        id: ais
         env:
           AISSTREAM_API_KEY: ${{ secrets.AISSTREAM_API_KEY }}
         run: |
           pip install websockets
           python scripts/count-gulf-ships.py > /tmp/gulf-ships.json || echo '{"ships":null,"tankers":null}' > /tmp/gulf-ships.json
           cat /tmp/gulf-ships.json
+        continue-on-error: true
 
       - name: Fetch market data
+        id: market
         run: |
           pip install requests
           python scripts/update-market.py
         continue-on-error: true
 
       - name: Append AIS count to hormuz.json
+        id: hormuz
         run: python3 scripts/append-hormuz.py
         continue-on-error: true
 
@@ -42,18 +46,19 @@ jobs:
         run: |
           eval "$(python scripts/extract-health-values.py market)"
           eval "$(python scripts/extract-health-values.py ais)"
-          python scripts/write-health.py brent --method yahoo-finance --source-url "https://finance.yahoo.com/quote/BZ=F" ${BRENT_OLD:+--old-value "$BRENT_OLD"} ${BRENT_NEW:+--new-value "$BRENT_NEW"} || true
-          python scripts/write-health.py wti --method yahoo-finance --source-url "https://finance.yahoo.com/quote/CL=F" ${WTI_OLD:+--old-value "$WTI_OLD"} ${WTI_NEW:+--new-value "$WTI_NEW"} || true
-          python scripts/write-health.py natgas --method yahoo-finance --source-url "https://finance.yahoo.com/quote/NG=F" ${NATGAS_OLD:+--old-value "$NATGAS_OLD"} ${NATGAS_NEW:+--new-value "$NATGAS_NEW"} || true
-          python scripts/write-health.py aramco --method yahoo-finance --source-url "https://finance.yahoo.com/quote/2222.SR" ${ARAMCO_OLD:+--old-value "$ARAMCO_OLD"} ${ARAMCO_NEW:+--new-value "$ARAMCO_NEW"} || true
-          python scripts/write-health.py frontline --method yahoo-finance --source-url "https://finance.yahoo.com/quote/FRO" ${FRONTLINE_OLD:+--old-value "$FRONTLINE_OLD"} ${FRONTLINE_NEW:+--new-value "$FRONTLINE_NEW"} || true
-          python scripts/write-health.py stng --method yahoo-finance --source-url "https://finance.yahoo.com/quote/STNG" ${STNG_OLD:+--old-value "$STNG_OLD"} ${STNG_NEW:+--new-value "$STNG_NEW"} || true
-          python scripts/write-health.py rtx --method yahoo-finance --source-url "https://finance.yahoo.com/quote/RTX" ${RTX_OLD:+--old-value "$RTX_OLD"} ${RTX_NEW:+--new-value "$RTX_NEW"} || true
-          python scripts/write-health.py lmt --method yahoo-finance --source-url "https://finance.yahoo.com/quote/LMT" ${LMT_OLD:+--old-value "$LMT_OLD"} ${LMT_NEW:+--new-value "$LMT_NEW"} || true
-          python scripts/write-health.py dubai --method yahoo-finance --source-url "https://finance.yahoo.com/quote/DCB=F" ${DUBAI_OLD:+--old-value "$DUBAI_OLD"} ${DUBAI_NEW:+--new-value "$DUBAI_NEW"} || true
-          python scripts/write-health.py oman --method cbonds-scrape --source-url "https://cbonds.com/indexes/189217/" ${OMAN_OLD:+--old-value "$OMAN_OLD"} ${OMAN_NEW:+--new-value "$OMAN_NEW"} || true
-          python scripts/write-health.py gulf_ais --method aisstream --source-url "wss://stream.aisstream.io/v0/stream" ${GULF_AIS_OLD:+--old-value "$GULF_AIS_OLD"} ${GULF_AIS_NEW:+--new-value "$GULF_AIS_NEW"} || true
-          python scripts/write-health.py hormuz_chart --method aisstream --source-url "wss://stream.aisstream.io/v0/stream" ${HORMUZ_CHART_OLD:+--old-value "$HORMUZ_CHART_OLD"} ${HORMUZ_CHART_NEW:+--new-value "$HORMUZ_CHART_NEW"} || true
+          if [ -n "$GULF_AIS_NEW" ]; then AIS_STATUS=ok; else AIS_STATUS=failed; echo "::warning::AIS ship count failed — gulf_ais/hormuz_chart marked as failed"; fi
+          python scripts/write-health.py brent --status "${BRENT_STATUS:-failed}" --method yahoo-finance --source-url "https://finance.yahoo.com/quote/BZ=F" ${BRENT_OLD:+--old-value "$BRENT_OLD"} ${BRENT_NEW:+--new-value "$BRENT_NEW"} || true
+          python scripts/write-health.py wti --status "${WTI_STATUS:-failed}" --method yahoo-finance --source-url "https://finance.yahoo.com/quote/CL=F" ${WTI_OLD:+--old-value "$WTI_OLD"} ${WTI_NEW:+--new-value "$WTI_NEW"} || true
+          python scripts/write-health.py natgas --status "${NATGAS_STATUS:-failed}" --method yahoo-finance --source-url "https://finance.yahoo.com/quote/NG=F" ${NATGAS_OLD:+--old-value "$NATGAS_OLD"} ${NATGAS_NEW:+--new-value "$NATGAS_NEW"} || true
+          python scripts/write-health.py aramco --status "${ARAMCO_STATUS:-failed}" --method yahoo-finance --source-url "https://finance.yahoo.com/quote/2222.SR" ${ARAMCO_OLD:+--old-value "$ARAMCO_OLD"} ${ARAMCO_NEW:+--new-value "$ARAMCO_NEW"} || true
+          python scripts/write-health.py frontline --status "${FRONTLINE_STATUS:-failed}" --method yahoo-finance --source-url "https://finance.yahoo.com/quote/FRO" ${FRONTLINE_OLD:+--old-value "$FRONTLINE_OLD"} ${FRONTLINE_NEW:+--new-value "$FRONTLINE_NEW"} || true
+          python scripts/write-health.py stng --status "${STNG_STATUS:-failed}" --method yahoo-finance --source-url "https://finance.yahoo.com/quote/STNG" ${STNG_OLD:+--old-value "$STNG_OLD"} ${STNG_NEW:+--new-value "$STNG_NEW"} || true
+          python scripts/write-health.py rtx --status "${RTX_STATUS:-failed}" --method yahoo-finance --source-url "https://finance.yahoo.com/quote/RTX" ${RTX_OLD:+--old-value "$RTX_OLD"} ${RTX_NEW:+--new-value "$RTX_NEW"} || true
+          python scripts/write-health.py lmt --status "${LMT_STATUS:-failed}" --method yahoo-finance --source-url "https://finance.yahoo.com/quote/LMT" ${LMT_OLD:+--old-value "$LMT_OLD"} ${LMT_NEW:+--new-value "$LMT_NEW"} || true
+          python scripts/write-health.py dubai --status "${DUBAI_STATUS:-failed}" --method yahoo-finance --source-url "https://finance.yahoo.com/quote/DCB=F" ${DUBAI_OLD:+--old-value "$DUBAI_OLD"} ${DUBAI_NEW:+--new-value "$DUBAI_NEW"} || true
+          python scripts/write-health.py oman --status "${OMAN_STATUS:-failed}" --method cbonds-scrape --source-url "https://cbonds.com/indexes/189217/" ${OMAN_OLD:+--old-value "$OMAN_OLD"} ${OMAN_NEW:+--new-value "$OMAN_NEW"} || true
+          python scripts/write-health.py gulf_ais --status "$AIS_STATUS" --method aisstream --source-url "wss://stream.aisstream.io/v0/stream" ${GULF_AIS_OLD:+--old-value "$GULF_AIS_OLD"} ${GULF_AIS_NEW:+--new-value "$GULF_AIS_NEW"} || true
+          python scripts/write-health.py hormuz_chart --status "$AIS_STATUS" --method aisstream --source-url "wss://stream.aisstream.io/v0/stream" ${HORMUZ_CHART_OLD:+--old-value "$HORMUZ_CHART_OLD"} ${HORMUZ_CHART_NEW:+--new-value "$HORMUZ_CHART_NEW"} || true
 
       - name: Commit and push
         run: |
@@ -63,3 +68,17 @@ jobs:
           git diff --cached --quiet && echo "No changes" && exit 0
           git commit -m "data: update market + substitution $(date -u +%Y-%m-%dT%H:%M:%SZ)"
           git pull --rebase && git push
+
+      - name: Fail workflow on fetch failure
+        if: always()
+        run: |
+          # AIS exception (CHO-1780): a failed AIS count marks its health
+          # entries failed and prints a ::warning:: in the health stamps
+          # step; it must not make every run red and hide real failures.
+          FAILED=""
+          if [ "${{ steps.market.outcome }}" != "success" ]; then FAILED="$FAILED Fetch market data"; fi
+          if [ "${{ steps.hormuz.outcome }}" != "success" ]; then FAILED="$FAILED Append AIS count to hormuz.json"; fi
+          if [ -n "$FAILED" ]; then
+            echo "::error::Failed steps:$FAILED"
+            exit 1
+          fi

@@ -1,6 +1,5 @@
 #!/usr/bin/env node
 import { createStealthBrowser, scrollToLoadAll, runScraper, getYesterday } from '../lib/browser-utils.mjs';
-import { updateHealth } from '../lib/health-writer.mjs';
 import { writeFileSync, readFileSync, mkdirSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
@@ -89,14 +88,6 @@ async function scrapeTLV() {
     log.lastUpdated = new Date().toISOString();
     writeFileSync(logFile, JSON.stringify(log, null, 2) + '\n');
 
-    if (total > 0) {
-      updateHealth('flight_tlv', {
-        newValue: String(total),
-        method: 'playwright',
-        sourceUrl: sourceUrl
-      });
-    }
-
     console.log(`[TLV] ${total} flights`);
     return result;
 
@@ -126,4 +117,11 @@ async function scrapeTLV() {
   }
 }
 
-runScraper('TLV', scrapeTLV).catch(console.error);
+// A null result (all attempts threw) or success:false (0 flights scraped)
+// exits 1 so the workflow step is marked failed.
+runScraper('TLV', scrapeTLV).then((result) => {
+  if (!result || result.success === false) process.exit(1);
+}).catch((err) => {
+  console.error('[TLV] Fatal:', err);
+  process.exit(1);
+});

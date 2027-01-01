@@ -35,22 +35,26 @@ jobs:
       # Playwright scrape removed — X.com blocks headless browsers on GH Actions.
 
       - name: Parse attack data from tweets
+        id: parse
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: node .github/scripts/parse-attack-data.js
         continue-on-error: true
 
       - name: Repair flight row sources
+        id: repair
         run: node scripts/repair-flight-sources.mjs
         continue-on-error: true
 
       - name: Correct yesterday's flight data
+        id: correct
         env:
           RAPIDAPI_KEY: ${{ secrets.RAPIDAPI_KEY }}
         run: node .github/scripts/correct-yesterday-flights.js
         continue-on-error: true
 
       - name: Fetch DXB flight data (OpenSky)
+        id: opensky-dxb
         env:
           OPENSKY_CLIENT_ID: ${{ secrets.OPENSKY_CLIENT_ID }}
           OPENSKY_CLIENT_SECRET: ${{ secrets.OPENSKY_CLIENT_SECRET }}
@@ -58,6 +62,7 @@ jobs:
         continue-on-error: true
 
       - name: Fetch MCT/DOH flight data (OpenSky)
+        id: opensky-mct-doh
         env:
           OPENSKY_CLIENT_ID: ${{ secrets.OPENSKY_CLIENT_ID }}
           OPENSKY_CLIENT_SECRET: ${{ secrets.OPENSKY_CLIENT_SECRET }}
@@ -65,10 +70,12 @@ jobs:
         continue-on-error: true
 
       - name: Fetch MCT official flight data
+        id: mct-official
         run: node scripts/fetch-flights-mct-official.js
         continue-on-error: true
 
       - name: Fetch flight data via FR24 (DXB, DWC, AUH, MCT, DOH)
+        id: fr24
         run: node scripts/fetch-flights-fr24.js
         continue-on-error: true
 
@@ -79,18 +86,21 @@ jobs:
 
       - name: Write health timestamps
         run: |
-          pip install requests -q
-          python scripts/write-health.py flight_dxb --method flightradar24 --source-url "https://www.flightradar24.com/" || true
-          python scripts/write-health.py flight_auh --method flightradar24 --source-url "https://www.flightradar24.com/" || true
-          python scripts/write-health.py flight_others --method flightradar24 --source-url "https://www.flightradar24.com/" || true
+          eval "$(python scripts/extract-health-values.py flights)"
+          if [ "${{ steps.correct.outcome }}" = "success" ]; then CORRECT_STATUS=ok; else CORRECT_STATUS=failed; fi
+          if [ "${{ steps.correct.outcome }}" = "success" ] && [ "${{ steps.mct-official.outcome }}" = "success" ]; then OTHERS_STATUS=ok; else OTHERS_STATUS=failed; fi
+          if [ "${{ steps.parse.outcome }}" = "success" ]; then PARSE_STATUS=ok; else PARSE_STATUS=failed; fi
+          python scripts/write-health.py flight_dxb --status "$CORRECT_STATUS" --data-date "$FLIGHT_DXB_DATE" --method flightradar24 --source-url "https://www.flightradar24.com/" || true
+          python scripts/write-health.py flight_auh --status "$CORRECT_STATUS" --data-date "$FLIGHT_AUH_DATE" --method flightradar24 --source-url "https://www.flightradar24.com/" || true
+          python scripts/write-health.py flight_others --status "$OTHERS_STATUS" --data-date "$FLIGHT_OTHERS_DATE" --method flightradar24 --source-url "https://www.flightradar24.com/" || true
           UAE_TOTAL=$(python3 -c "import json; d=json.load(open('public/data-uae.json')); c=d.get('cumulative',{}); print(c.get('ballisticDetected',0)+c.get('cruiseDetected',0)+c.get('dronesDetected',0))" 2>/dev/null || echo "")
           BHR_TOTAL=$(python3 -c "import json; d=json.load(open('public/data-bahrain.json')); c=d.get('cumulative',{}); print(c.get('total',c.get('ballisticDetected',0)+c.get('dronesDetected',0)))" 2>/dev/null || echo "")
           KWT_TOTAL=$(python3 -c "import json; d=json.load(open('public/data-kuwait.json')); c=d.get('cumulative',{}); print(c.get('total',c.get('ballisticDetected',0)+c.get('dronesDetected',0)))" 2>/dev/null || echo "")
           IRN_TOTAL=$(python3 -c "import json; d=json.load(open('public/data-iran.json')); c=d.get('cumulative',{}); print(c.get('total',c.get('ballisticDetected',0)+c.get('dronesDetected',0)))" 2>/dev/null || echo "")
-          python scripts/write-health.py bahrain_attacks --method twitter-kb --source-url "https://x.com/" ${BHR_TOTAL:+--new-value "$BHR_TOTAL"} || true
-          python scripts/write-health.py iran_data --method twitter-kb --source-url "https://x.com/" ${IRN_TOTAL:+--new-value "$IRN_TOTAL"} || true
-          python scripts/write-health.py kuwait_attacks --method twitter-kb --source-url "https://x.com/" ${KWT_TOTAL:+--new-value "$KWT_TOTAL"} || true
-          python scripts/write-health.py uae_attacks --method twitter-kb --source-url "https://x.com/" ${UAE_TOTAL:+--new-value "$UAE_TOTAL"} || true
+          python scripts/write-health.py bahrain_attacks --status "$PARSE_STATUS" --method twitter-kb --source-url "https://x.com/" ${BHR_TOTAL:+--new-value "$BHR_TOTAL"} || true
+          python scripts/write-health.py iran_data --status "$PARSE_STATUS" --method twitter-kb --source-url "https://x.com/" ${IRN_TOTAL:+--new-value "$IRN_TOTAL"} || true
+          python scripts/write-health.py kuwait_attacks --status "$PARSE_STATUS" --method twitter-kb --source-url "https://x.com/" ${KWT_TOTAL:+--new-value "$KWT_TOTAL"} || true
+          python scripts/write-health.py uae_attacks --status "$PARSE_STATUS" --method twitter-kb --source-url "https://x.com/" ${UAE_TOTAL:+--new-value "$UAE_TOTAL"} || true
 
       - name: Commit updated data files (if changed)
         id: commit
@@ -116,3 +126,19 @@ jobs:
             -H "Content-Type: application/json" \
             -d '{"ref": "main"}' \
             "https://api.github.com/repos/${{ github.repository }}/actions/workflows/deploy-pages.yml/dispatches"
+
+      - name: Fail workflow on fetch failure
+        if: always()
+        run: |
+          FAILED=""
+          if [ "${{ steps.parse.outcome }}" != "success" ]; then FAILED="$FAILED Parse attack data from tweets"; fi
+          if [ "${{ steps.repair.outcome }}" != "success" ]; then FAILED="$FAILED Repair flight row sources"; fi
+          if [ "${{ steps.correct.outcome }}" != "success" ]; then FAILED="$FAILED Correct yesterday's flight data"; fi
+          if [ "${{ steps.opensky-dxb.outcome }}" != "success" ]; then FAILED="$FAILED Fetch DXB flight data (OpenSky)"; fi
+          if [ "${{ steps.opensky-mct-doh.outcome }}" != "success" ]; then FAILED="$FAILED Fetch MCT/DOH flight data (OpenSky)"; fi
+          if [ "${{ steps.mct-official.outcome }}" != "success" ]; then FAILED="$FAILED Fetch MCT official flight data"; fi
+          if [ "${{ steps.fr24.outcome }}" != "success" ]; then FAILED="$FAILED Fetch flight data via FR24"; fi
+          if [ -n "$FAILED" ]; then
+            echo "::error::Failed steps:$FAILED"
+            exit 1
+          fi

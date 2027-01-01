@@ -26,6 +26,7 @@ jobs:
       - name: Log official flight data
         id: log
         run: node .github/scripts/log-official-flights.mjs
+        continue-on-error: true
 
       - name: Compare against AeroDataBox
         id: compare
@@ -47,4 +48,12 @@ jobs:
             git commit -m "chore: log official flight data $(date -u +%Y-%m-%d)"
             git pull --rebase origin main
             git push
+          fi
+
+      - name: Fail workflow on fetch failure
+        if: always()
+        run: |
+          if [ "${{ steps.log.outcome }}" != "success" ]; then
+            echo "::error::Failed step: Log official flight data"
+            exit 1
           fi

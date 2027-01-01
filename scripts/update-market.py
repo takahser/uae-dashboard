@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Fetch market data, Dubai/Oman crude prices, and persist to public/data-market.json."""
-import requests, json, time, os, re, urllib.request
+import requests, json, time, os, re, sys
 from datetime import datetime, timezone, timedelta
 
 SYMBOLS = ["BZ=F", "CL=F", "NG=F", "2222.SR", "FRO", "STNG", "RTX", "LMT"]
@@ -70,6 +70,16 @@ if os.path.exists(market_path):
     except Exception:
         pass
 
+# Per-source fetch status for health stamps (extract-health-values.py reads
+# this file). "Preserving last known price" counts as failed — the source was
+# not really fetched.
+fetch_status = {}
+HEALTH_ID = {
+    "BZ=F": "brent", "CL=F": "wti", "NG=F": "natgas", "2222.SR": "aramco",
+    "FRO": "frontline", "STNG": "stng", "RTX": "rtx", "LMT": "lmt",
+    "DUBAI": "dubai", "OMAN": "oman",
+}
+
 quotes = {}
 history = {}
 
@@ -99,9 +109,11 @@ for sym in SYMBOLS:
         for e in hist:
             date_map[e["date"]] = e
         history[sym] = sorted(date_map.values(), key=lambda x: x["date"])
+        fetch_status[HEALTH_ID[sym]] = "ok"
         time.sleep(1)
     except Exception as e:
         print(f"Warning: failed to fetch {sym}: {e}")
+        fetch_status[HEALTH_ID[sym]] = "failed"
 
 # --- Dubai Crude: Yahoo Finance (DCB=F) ---
 dubai_existing_quote = existing_data.get("quotes", {}).get("DUBAI", {})
@@ -131,9 +143,11 @@ try:
         dubai_history = sorted(date_map.values(), key=lambda x: x["date"])
         history["DUBAI"] = dubai_history
         print(f"Dubai: ${dprice} (Yahoo Finance DCB=F, as of {latest['date']})")
+        fetch_status["dubai"] = "ok"
     time.sleep(1)
 except Exception as e:
     print(f"Dubai fetch failed ({e}), preserving last known price")
+    fetch_status["dubai"] = "failed"
     if dubai_existing_quote:
         quotes["DUBAI"] = dubai_existing_quote
     if dubai_history:
@@ -170,6 +184,7 @@ try:
         history["OMAN"] = oman_history
         print(f"Oman: ${price} on {latest['date']} (Yahoo Finance OQD=F)")
         oman_fetched = True
+        fetch_status["oman"] = "ok"
     time.sleep(1)
 except Exception as e:
     print(f"Oman Yahoo Finance fetch failed ({e}), trying cbonds.com fallback")
@@ -177,12 +192,13 @@ except Exception as e:
 # cbonds.com fallback
 if not oman_fetched:
     try:
-        req = urllib.request.Request(
+        r = requests.get(
             "https://cbonds.com/indexes/189217/",
-            headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36"}
+            headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36"},
+            timeout=15,
         )
-        with urllib.request.urlopen(req, timeout=15) as r:
-            html = r.read().decode("utf-8", errors="ignore")
+        r.raise_for_status()
+        html = r.text
         actual = re.search(r'"actual_value"\s*:\s*"([\d.]+)"', html)
         actual_date = re.search(r'"actual_date"\s*:\s*"([\d\\/]+)"', html)
         if not actual:
@@ -213,8 +229,10 @@ if not oman_fetched:
         oman_history = sorted(date_map.values(), key=lambda x: x["date"])
         history["OMAN"] = oman_history
         print(f"Oman: ${price} on {iso_date} (cbonds.com fallback)")
+        fetch_status["oman"] = "ok"
     except Exception as e:
         print(f"Oman cbonds.com fallback failed ({e}), preserving last known price")
+        fetch_status["oman"] = "failed"
         if oman_existing_quote:
             quotes["OMAN"] = oman_existing_quote
         if oman_history:
@@ -244,15 +262,19 @@ with open(market_path, "w") as f:
 
 print(f"Updated {len(quotes)} quotes, {len(history)} histories")
 
-import subprocess as _sp
+# Record real per-source fetch outcomes for the health stamps
+# (extract-health-values.py market mode reads this file).
+status_path = os.environ.get("MARKET_STATUS_FILE", "/tmp/market-status.json")
+try:
+    with open(status_path, "w") as f:
+        json.dump(fetch_status, f)
+    print(f"Wrote fetch status for {len(fetch_status)} sources to {status_path}")
+except Exception as e:
+    print(f"Warning: could not write {status_path}: {e}")
 
-HEALTH_MAP = {
-    "BZ=F": "brent", "CL=F": "wti", "NG=F": "natgas", "2222.SR": "aramco",
-    "FRO": "frontline", "STNG": "stng", "RTX": "rtx", "LMT": "lmt",
-    "DUBAI": "dubai", "OMAN": "oman"
-}
-for sym, health_id in HEALTH_MAP.items():
-    if sym in quotes:
-        _sp.run(["python3", "scripts/write-health.py", health_id], check=False)
-if gulf_ships.get("ships") is not None:
-    _sp.run(["python3", "scripts/write-health.py", "gulf_ais"], check=False)
+# A run that fetched none of the eight Yahoo symbols produced no fresh data
+# at all — fail loudly so the scheduled workflow turns red.
+yahoo_fetched = sum(1 for sym in SYMBOLS if fetch_status.get(HEALTH_ID[sym]) == "ok")
+if yahoo_fetched == 0:
+    print("Error: none of the eight Yahoo Finance symbols was fetched", file=sys.stderr)
+    sys.exit(1)
