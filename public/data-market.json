@@ -1,28 +1,28 @@
 {
-  "updated": "2026-12-31T18:30:58Z",
+  "updated": "2027-01-01T00:08:24Z",
   "quotes": {
     "BZ=F": {
       "symbol": "BZ=F",
       "name": "Brent Crude (EU)",
-      "price": 89.49,
-      "change": 5.17,
-      "changePercent": 6.13,
+      "price": 90.26,
+      "change": 5.94,
+      "changePercent": 7.04,
       "previousClose": 84.32
     },
     "CL=F": {
       "symbol": "CL=F",
       "name": "WTI Crude (US)",
-      "price": 80.56,
-      "change": 4.2,
-      "changePercent": 5.5,
+      "price": 80.64,
+      "change": 4.28,
+      "changePercent": 5.61,
       "previousClose": 76.36
     },
     "NG=F": {
       "symbol": "NG=F",
       "name": "Natural Gas",
-      "price": 2.68,
-      "change": -0.07,
-      "changePercent": -2.55,
+      "price": 2.7,
+      "change": -0.05,
+      "changePercent": -1.82,
       "previousClose": 2.75
     },
     "2222.SR": {
@@ -36,33 +36,33 @@
     "FRO": {
       "symbol": "FRO",
       "name": "Frontline",
-      "price": 55.01,
-      "change": 0.98,
-      "changePercent": 1.81,
+      "price": 54.87,
+      "change": 0.84,
+      "changePercent": 1.55,
       "previousClose": 54.03
     },
     "STNG": {
       "symbol": "STNG",
       "name": "Scorpio Tankers",
-      "price": 83.86,
-      "change": 0.01,
-      "changePercent": 0.01,
+      "price": 84.01,
+      "change": 0.16,
+      "changePercent": 0.19,
       "previousClose": 83.85
     },
     "RTX": {
       "symbol": "RTX",
       "name": "RTX Corp",
-      "price": 206.43,
-      "change": -2.87,
-      "changePercent": -1.37,
+      "price": 207.66,
+      "change": -1.64,
+      "changePercent": -0.78,
       "previousClose": 209.3
     },
     "LMT": {
       "symbol": "LMT",
       "name": "Lockheed Martin",
-      "price": 626.74,
-      "change": -7.57,
-      "changePercent": -1.19,
+      "price": 628.87,
+      "change": -5.44,
+      "changePercent": -0.86,
       "previousClose": 634.31
     },
     "DUBAI": {
@@ -29086,11 +29086,27 @@
       },
       {
         "date": "2026-12-31T18:00",
-        "close": 89.49
+        "close": 89.97
       },
       {
         "date": "2026-12-31T18:04",
         "close": 89.49
+      },
+      {
+        "date": "2026-12-31T19:00",
+        "close": 90.14
+      },
+      {
+        "date": "2026-12-31T20:00",
+        "close": 90.14
+      },
+      {
+        "date": "2026-12-31T21:00",
+        "close": 90.26
+      },
+      {
+        "date": "2026-12-31T21:59",
+        "close": 90.26
       }
     ],
     "CL=F": [
@@ -58192,11 +58208,27 @@
       },
       {
         "date": "2026-12-31T18:00",
-        "close": 80.56
+        "close": 80.78
       },
       {
         "date": "2026-12-31T18:04",
         "close": 80.56
+      },
+      {
+        "date": "2026-12-31T19:00",
+        "close": 80.69
+      },
+      {
+        "date": "2026-12-31T20:00",
+        "close": 80.61
+      },
+      {
+        "date": "2026-12-31T21:00",
+        "close": 80.64
+      },
+      {
+        "date": "2026-12-31T21:59",
+        "close": 80.64
       }
     ],
     "NG=F": [
@@ -59138,7 +59170,7 @@
       },
       {
         "date": "2026-12-31",
-        "close": 2.68
+        "close": 2.7
       }
     ],
     "2222.SR": [
@@ -60834,7 +60866,7 @@
       },
       {
         "date": "2026-12-31",
-        "close": 55.01
+        "close": 54.87
       }
     ],
     "STNG": [
@@ -61672,7 +61704,7 @@
       },
       {
         "date": "2026-12-31",
-        "close": 83.86
+        "close": 84.01
       }
     ],
     "RTX": [
@@ -62510,7 +62542,7 @@
       },
       {
         "date": "2026-12-31",
-        "close": 206.43
+        "close": 207.66
       }
     ],
     "LMT": [
@@ -63348,7 +63380,7 @@
       },
       {
         "date": "2026-12-31",
-        "close": 626.73
+        "close": 628.87
       }
     ],
     "DUBAI": [
