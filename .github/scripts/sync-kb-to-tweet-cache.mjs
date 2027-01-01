@@ -12,14 +12,16 @@
  *   - fetch-tweets-playwright.js fails on GH Actions (X.com login wall)
  *   - The KB pipeline runs locally with a saved X session — same tweets,
  *     no login wall
- *   - This script bridges the two: run it locally via cron, commit the
+ *   - This script bridges the two: run it locally, commit and push the
  *     cache files, then GH Actions parse-attack-data.js works as usual.
  *
  * Runs on: Mac Mini (local) — requires kb.db access
- * Schedule: daily via openclaw cron (after KB pipeline runs)
+ * Schedule: NOT scheduled yet — run by hand after the KB pipeline runs,
+ *           then commit and push the cache files (see README.md, "Tweet cache")
  *
  * Env:
- *   KB_DB  — path to kb.db (default: /Users/chou/repos/xpost-automation/memory/kb.db)
+ *   KB_DB           — path to kb.db (default: /Users/chou/repos/xpost-automation/memory/kb.db)
+ *   TWEET_CACHE_DIR — output directory (default: .github/scripts/tweet-cache in this repo)
  */
 
 import Database from 'better-sqlite3';
@@ -29,11 +31,14 @@ import { fileURLToPath } from 'url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = join(__dirname, '../..');
-const CACHE_DIR = join(REPO_ROOT, '.github/scripts/tweet-cache');
+const CACHE_DIR = process.env.TWEET_CACHE_DIR || join(REPO_ROOT, '.github/scripts/tweet-cache');
 const KB_DB = process.env.KB_DB || '/Users/chou/repos/xpost-automation/memory/kb.db';
 
 // How many days back to include tweets (generous window — parser deduplicates)
 const LOOKBACK_DAYS = 30;
+
+// A KB feed older than this produces a cache the parser will reject anyway
+const KB_MAX_AGE_MS = 3 * 24 * 60 * 60 * 1000;
 
 /**
  * Derive actual tweet creation time from Twitter/X snowflake ID.
@@ -80,14 +85,29 @@ function getKbTweets(db, handles, cutoff) {
 }
 
 async function main() {
-  mkdirSync(CACHE_DIR, { recursive: true });
-
   if (!existsSync(KB_DB)) {
     console.error(`[sync-kb] ❌ KB database not found: ${KB_DB}`);
     process.exit(1);
   }
 
   const db = new Database(KB_DB, { readonly: true });
+
+  // A dead KB feed would still yield a cache with fetchedAt = now, so check
+  // the feed itself before writing anything
+  const { maxReceived } = db.prepare('SELECT MAX(received_at) AS maxReceived FROM tweet_queue').get();
+  if (!maxReceived) {
+    console.error('[sync-kb] ❌ tweet_queue is empty (MAX(received_at) is NULL) — cache files left untouched');
+    process.exit(1);
+  }
+  const maxReceivedMs = Date.parse(maxReceived);
+  if (Number.isNaN(maxReceivedMs) || Date.now() - maxReceivedMs > KB_MAX_AGE_MS) {
+    console.error(`[sync-kb] ❌ KB feed is stale: newest received_at is ${maxReceived} — cache files left untouched`);
+    process.exit(1);
+  }
+  console.log(`[sync-kb] KB freshness OK: newest received_at ${maxReceived}`);
+
+  mkdirSync(CACHE_DIR, { recursive: true });
+
   const cutoff = new Date(Date.now() - LOOKBACK_DAYS * 24 * 60 * 60 * 1000).toISOString();
   console.log(`[sync-kb] Lookback cutoff: ${cutoff}`);
 

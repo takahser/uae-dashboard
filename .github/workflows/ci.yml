@@ -41,6 +41,15 @@ jobs:
       - name: Test — fetch-bonds env handling
         run: node --test tests/fetch-bonds-env.test.mjs
 
+      - name: Test — attack data parser
+        run: node --test tests/parse-attack-data.test.mjs
+
+      - name: Test — KB to tweet cache sync
+        run: node --test tests/sync-kb-to-tweet-cache.test.mjs
+
+      - name: Test — update-data workflow shape
+        run: node --test tests/update-data-workflow.test.mjs
+
       - name: Test — FR24 flight fetch
         run: node --test tests/fetch-flights-fr24.test.mjs
 
