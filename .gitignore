@@ -5,6 +5,10 @@ dist/
 dist/
 .github/scripts/parse-attack-data.log
 
+# Python bytecode
+__pycache__/
+*.pyc
+
 # Secrets — never commit
 .env
 .env.*

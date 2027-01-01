@@ -9,6 +9,7 @@ import { useMarketData } from '../hooks/useMarketData';
 import BondChart from '../components/BondChart';
 import FlightChart from '../components/FlightChart';
 import SubstitutionChart from '../components/SubstitutionChart';
+import { summarizeHormuz } from '../lib/hormuzStatus';
 
 const EVENT_COLOURS = {
   disrupted: '#F59E0B',
@@ -36,20 +37,11 @@ const MILESTONES = [
   { date: '2026-03-22', label: 'Iran IMO policy', shortLabel: 'IMO', colour: '#3B82F6' },
 ];
 
-function getStatusEvents(data) {
-  const events = [];
-  for (let i = 1; i < data.length; i++) {
-    if (data[i].status !== data[i - 1].status) {
-      events.push({ date: data[i].date, type: 'status', value: data[i].status });
-    }
-    if (data[i].tollPassage && !data[i - 1].tollPassage) {
-      events.push({ date: data[i].date, type: 'toll', value: 'toll' });
-    }
-  }
-  const merged = Object.values(
-    Object.groupBy(events, e => e.date)
-  ).map(group => ({ date: group[0].date, events: group }));
-  return merged;
+function formatDate(dateStr) {
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const [y, m, d] = String(dateStr || '').split('-');
+  if (!y || !m || !d) return String(dateStr || '');
+  return `${Number(d)} ${MONTHS[Number(m) - 1]} ${y}`;
 }
 
 function EventLabel({ viewBox, events }) {
@@ -97,9 +89,8 @@ const SUBTEXT = 'rgba(255,255,255,0.5)';
 const ACCENT = '#F59E0B';
 const DM_SANS = "'DM Sans', -apple-system, sans-serif";
 
-const today = data.length > 0 ? data[data.length - 1] : { ships: 0, tankers: 0, oil_mbpd: 0, status: 'critical', tollPassage: false };
-const closureDays = data.filter((d) => d.status === 'critical').length;
-const statusEvents = getStatusEvents(data);
+const { measurement, manualEstimate, manualStatus, daysSinceClosure, statusEvents } = summarizeHormuz(data, new Date());
+const todayUtc = new Date().toISOString().slice(0, 10);
 
 const intel = [
   'Mar 22: IRGC threatens regional electricity grid — "entire region will go dark" if Iran electricity infrastructure attacked. IRGC-affiliated Mehr news published list of power plant targets across Saudi Arabia, UAE, Kuwait, Qatar, Bahrain, Oman. These are THREATS — not confirmed attacks. (DropSiteNews / Mehr)',
@@ -425,7 +416,7 @@ const FACTS = [
 
 export default function HormuzView({ onBack }) {
   const chartData = data.map((d) => ({ ...d, label: d.date.slice(5) }));
-  const status = getStraitStatus(today.ships, today.tollPassage);
+  const status = getStraitStatus(manualStatus ? manualStatus.ships : null, manualStatus ? manualStatus.tollPassage : false);
   const { data: marketData, history: marketHistory, gulf: gulfAIS, error: marketError, lastUpdated, loading: marketLoading, refetch } = useMarketData();
   const [activeLines, setActiveLines] = useState({ "BZ=F": true, "CL=F": true, "DUBAI": true, "OMAN": true, "NG=F": false });
   const [priceRange, setPriceRange] = useState('ALL');
@@ -462,15 +453,41 @@ export default function HormuzView({ onBack }) {
           <div style={{ width: 14, height: 14, borderRadius: '50%', background: status.color, flexShrink: 0, boxShadow: `0 0 12px ${status.color}` }} />
           <div>
             <span style={{ fontSize: '1.1rem', fontWeight: 800, color: status.color }}>{status.label}</span>
-            <span style={{ fontSize: '0.9rem', color: SUBTEXT, marginLeft: 10 }}>— {status.desc}</span>
+            <span style={{ fontSize: '0.9rem', color: SUBTEXT, marginLeft: 10 }}>
+              — {status.desc}
+              {manualStatus ? ` (last manual assessment ${formatDate(manualStatus.date)})` : ''}
+            </span>
           </div>
         </div>
 
         {/* Stat cards */}
         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginBottom: 32 }}>
-          <StatCard label="Ships Today" value={today.ships} color={today.ships === 0 ? '#C0392B' : undefined} />
-          <StatCard label="Tankers Today" value={today.tankers} color={today.tankers === 0 ? '#C0392B' : undefined} />
-          <StatCard label="Oil Blocked" value={`${(20.5 - today.oil_mbpd).toFixed(1)} mb/d`} color="#C0392B" unit="million barrels per day" />
+          {measurement && !measurement.stale ? (
+            <>
+              <StatCard
+                label="Ships"
+                value={measurement.ships}
+                unit={measurement.date === todayUtc ? 'Today' : formatDate(measurement.date)}
+              />
+              <StatCard
+                label="Tankers"
+                value={measurement.tankers === null ? '—' : measurement.tankers}
+                unit={measurement.date === todayUtc ? 'Today' : formatDate(measurement.date)}
+              />
+            </>
+          ) : (
+            <StatCard
+              label="AIS Ship Tracking"
+              value={measurement ? `No AIS data since ${formatDate(measurement.date)}` : 'No AIS data'}
+              color="#9CA3AF"
+            />
+          )}
+          <StatCard
+            label="Oil Blocked"
+            value={manualEstimate ? `${(20.5 - manualEstimate.oilMbpd).toFixed(1)} mb/d` : '—'}
+            color="#C0392B"
+            unit={manualEstimate ? `(last manual estimate ${formatDate(manualEstimate.date)})` : 'no manual estimate'}
+          />
           {gulfAIS && gulfAIS.ships !== null && (
             <div style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 8, padding: '12px 18px', minWidth: 140 }}>
               <div style={{ fontSize: 11, color: '#9CA3AF', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 4 }}>
@@ -480,7 +497,7 @@ export default function HormuzView({ onBack }) {
                 {gulfAIS.ships.toLocaleString()}
               </div>
               <div style={{ fontSize: 11, color: '#6B7280', marginTop: 2 }}>
-                vessels detected · {gulfAIS.tankers} tankers
+                vessels detected · {gulfAIS.tankers === null || gulfAIS.tankers === undefined ? '—' : gulfAIS.tankers} tankers
               </div>
               {gulfAIS.sampled_at && (
                 <div style={{ fontSize: 10, color: '#4B5563', marginTop: 4 }}>
@@ -489,7 +506,7 @@ export default function HormuzView({ onBack }) {
               )}
             </div>
           )}
-          <StatCard label="Days Since Closure" value={closureDays} color="#C0392B" />
+          <StatCard label="Days Since Closure" value={daysSinceClosure === null ? '—' : daysSinceClosure} color="#C0392B" />
         </div>
 
         {/* Chart */}
