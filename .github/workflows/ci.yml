@@ -41,6 +41,12 @@ jobs:
       - name: Test — fetch-bonds env handling
         run: node --test tests/fetch-bonds-env.test.mjs
 
+      - name: Test — market time label
+        run: node --test tests/market-time.test.mjs
+
+      - name: Test — workflow deploy triggers
+        run: node --test tests/workflows.test.js
+
       - name: Test — FR24 flight fetch
         run: node --test tests/fetch-flights-fr24.test.mjs
 

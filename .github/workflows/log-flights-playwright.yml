@@ -11,6 +11,7 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: write
+      actions: write
 
     steps:
       - name: Checkout
@@ -86,6 +87,7 @@ jobs:
           echo "| TLV | ${{ steps.tlv.outcome }} |" >> $GITHUB_STEP_SUMMARY
 
       - name: Commit results
+        id: commit
         if: always()
         run: |
           git config user.name "github-actions[bot]"
@@ -99,4 +101,11 @@ jobs:
             git commit -m "chore: log playwright flight data $(date -u +%Y-%m-%d)"
             git pull --rebase origin main
             git push
+            echo "changed=true" >> $GITHUB_OUTPUT
           fi
+
+      - name: Trigger deploy
+        if: always() && steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy-pages.yml --ref main --repo "$GITHUB_REPOSITORY"

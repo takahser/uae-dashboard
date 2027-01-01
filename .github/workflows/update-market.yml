@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   update:
@@ -56,10 +57,19 @@ jobs:
           python scripts/write-health.py hormuz_chart --method aisstream --source-url "wss://stream.aisstream.io/v0/stream" ${HORMUZ_CHART_OLD:+--old-value "$HORMUZ_CHART_OLD"} ${HORMUZ_CHART_NEW:+--new-value "$HORMUZ_CHART_NEW"} || true
 
       - name: Commit and push
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add public/data-market.json public/data-substitution.json src/data/hormuz.json public/health/
           git diff --cached --quiet && echo "No changes" && exit 0
           git commit -m "data: update market + substitution $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-          git pull --rebase && git push
+          git pull --rebase
+          git push
+          echo "changed=true" >> $GITHUB_OUTPUT
+
+      - name: Trigger deploy
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy-pages.yml --ref main --repo "$GITHUB_REPOSITORY"
