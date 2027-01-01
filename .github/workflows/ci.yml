@@ -41,6 +41,12 @@ jobs:
       - name: Test — fetch-bonds env handling
         run: node --test tests/fetch-bonds-env.test.mjs
 
+      - name: Test — update-market stale carry-over
+        run: node --test tests/update-market-stale.test.mjs
+
+      - name: Test — market quote mapping
+        run: node --test tests/market-quotes.test.mjs
+
       - name: Test — FR24 flight fetch
         run: node --test tests/fetch-flights-fr24.test.mjs
 
@@ -67,5 +73,6 @@ jobs:
         run: python -m py_compile scripts/count-gulf-ships.py &&
              python -m py_compile scripts/extract-health-values.py &&
              python -m py_compile scripts/update-market.py &&
+             python -m py_compile scripts/market_history.py &&
              python -m py_compile scripts/write-health.py &&
              python -m py_compile scripts/append-hormuz.py

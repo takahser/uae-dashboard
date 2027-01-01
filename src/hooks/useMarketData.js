@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
+import { mapQuotes } from '../lib/marketQuotes';
 
 const MARKET_URL = `${import.meta.env.BASE_URL}data-market.json`;
 const POLL_INTERVAL = 60_000;
@@ -25,21 +26,7 @@ export function useMarketData() {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const json = await res.json();
 
-      const mapped = {};
-      for (const [sym, q] of Object.entries(json.quotes || {})) {
-        mapped[sym] = {
-          symbol: q.symbol,
-          price: q.price,
-          change: q.change,
-          changePercent: q.changePercent,
-          previousClose: q.previousClose,
-          name: q.name,
-          source: q.source,
-          note: q.note,
-        };
-      }
-
-      setData(mapped);
+      setData(mapQuotes(json.quotes));
       setHistory(json.history || null);
       setGulf(json.gulf || null);
       setLastUpdated(json.updated ? new Date(json.updated) : new Date());
